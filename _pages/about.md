@@ -8,10 +8,9 @@ profile:
   align: right
   image: prof_pic.jpg
 
-news: true  # includes a list of news items
+news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: false  # includes social icons at the bottom of the page
-
+social: false # includes social icons at the bottom of the page
 ---
 
 I am a Senior Deep Learning Software Engineer at [NVIDIA](https://www.nvidia.com/).
