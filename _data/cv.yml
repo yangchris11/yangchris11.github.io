@@ -8,7 +8,7 @@
       institution: University of Washington, Seattle, WA
       year: 2021 - 2026
       description:
-        - "Advisor: <a href=\"https://people.ece.uw.edu/hwang/\">Prof. Jenq-Neng Hwang</a>, <a href=\"https://ipl-uw.github.io/\">Information Processing Lab</a>"
+        - 'Advisor: <a href="https://people.ece.uw.edu/hwang/">Prof. Jenq-Neng Hwang</a>, <a href="https://ipl-uw.github.io/">Information Processing Lab</a>'
         - "Thesis: <i>Generalizable Object Tracking in Complex Real-World Scenes with Contextual Cues and Memory</i> (defended January 2026)"
     - title: M.S., Electrical & Computer Engineering
       institution: University of Washington, Seattle, WA
@@ -18,7 +18,7 @@
       year: 2019
       description:
         - "GPA: 3.78 / 4.0"
-        - "Advisor: <a href=\"http://vllab.ee.ntu.edu.tw/members.html\">Prof. Yu-Chiang Frank Wang</a>, Vision and Learning Lab (computer vision)"
+        - 'Advisor: <a href="http://vllab.ee.ntu.edu.tw/members.html">Prof. Yu-Chiang Frank Wang</a>, Vision and Learning Lab (computer vision)'
 
 - title: Experience
   type: time_table
@@ -53,7 +53,7 @@
     - title: <a href="https://github.com/yangchris11/samurai">SAMURAI</a>
       year: 2024 - now
       description:
-        - "Motion-aware memory for training-free visual object tracking with SAM 2. Published in IEEE Transactions on Image Processing (2026). <a href=\"https://yangchris11.github.io/samurai/\">Project page</a>"
+        - 'Motion-aware memory for training-free visual object tracking with SAM 2. Published in IEEE Transactions on Image Processing (2026). <a href="https://yangchris11.github.io/samurai/">Project page</a>'
 
 - title: Honors and Awards
   type: time_table
