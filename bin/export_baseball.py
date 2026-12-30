@@ -78,7 +78,8 @@ for g in games:
     })
 
 other = json.loads((Path(__file__).resolve().parent / "baseball_other_games.json").read_text())
-parks.update(other["parks"])
+played = {str(g["park"]) for g in other["games"]}
+parks.update({k: v for k, v in other["parks"].items() if k in played})
 out = sorted(out + [{k: v for k, v in g.items() if k != "source"} for g in other["games"]], key=lambda g: g["date"])
 
 dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))

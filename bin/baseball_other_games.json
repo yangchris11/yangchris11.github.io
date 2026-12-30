@@ -1,5 +1,5 @@
 {
-  "about": "Games MLB's stats API doesn't cover, merged into baseball/data.js by export_baseball.py. Same fields as the games there. Logos are files in baseball/logos/.",
+  "about": "Games MLB's stats API doesn't cover, merged into baseball/data.js by export_baseball.py. Same fields as the games there, but without homers and strikeouts. Logos are files in baseball/logos/. A park shows its home team's logo unless it has its own, and is left out until it has a game.",
   "parks": {
     "900001": {
       "name": "Sapporo Dome",
@@ -15,6 +15,24 @@
       "name": "Jamsil Baseball Stadium",
       "city": "Seoul, Korea",
       "at": [127.072, 37.512]
+    },
+    "900004": {
+      "name": "Taipei Dome",
+      "city": "Taipei, Taiwan",
+      "at": [121.56, 25.043],
+      "logo": "taipei-dome.svg"
+    },
+    "900005": {
+      "name": "Chengcing Lake Baseball Stadium",
+      "city": "Kaohsiung, Taiwan",
+      "at": [120.355, 22.657],
+      "logo": "tsg-hawks.svg"
+    },
+    "900006": {
+      "name": "Xinzhuang Baseball Stadium",
+      "city": "New Taipei, Taiwan",
+      "at": [121.448, 25.041],
+      "logo": "guardians.svg"
     }
   },
   "games": [
@@ -43,19 +61,7 @@
       },
       "win": "Junpei Takahashi",
       "loss": "Bryan Rodríguez",
-      "save": "Hiroshi Kaino",
-      "homers": [],
-      "strikeouts": [
-        ["Yuki Matsumoto", 5],
-        ["Arata Shiino", 3],
-        ["Shinya Kayama", 1],
-        ["Junpei Takahashi", 1],
-        ["Livan Moinelo", 2],
-        ["Hiroshi Urano", 3],
-        ["Chihiro Kaneko", 3],
-        ["Naoki Miyanishi", 2],
-        ["Naoya Ishikawa", 1]
-      ]
+      "save": "Hiroshi Kaino"
     },
     {
       "source": "https://npb.jp/scores/2023/0713/t-db-14/box.html",
@@ -82,21 +88,10 @@
       },
       "win": "Kenta Ishida",
       "loss": "Shoki Murakami",
-      "save": null,
-      "homers": [["Shugo Maki", 1]],
-      "strikeouts": [
-        ["Kenta Ishida", 5],
-        ["Kohei Morihara", 3],
-        ["J.B. Wendelken", 3],
-        ["Hiromu Ise", 1],
-        ["Yasuaki Yamasaki", 1],
-        ["Shoki Murakami", 6],
-        ["Daichi Ishii", 1],
-        ["Masumi Hamachi", 2]
-      ]
+      "save": null
     },
     {
-      "source": "https://www.xportsnews.com/article/1848580 and https://osen.co.kr/article/G1112318653; crowd, LG's hits and Lee In-bok's strikeouts from namu.wiki. Strikeouts by Lotte's 7th and 8th inning relievers are missing.",
+      "source": "https://www.xportsnews.com/article/1848580 and https://osen.co.kr/article/G1112318653; crowd and LG's hits from namu.wiki.",
       "date": "2024-04-17",
       "park": 900003,
       "parkName": "Jamsil Baseball Stadium",
@@ -120,18 +115,115 @@
       },
       "win": "Yoo Young-chan",
       "loss": "Kim Won-jung",
-      "save": null,
-      "homers": [
-        ["Park Seung-wook", 1],
-        ["Jeon Jun-woo", 1],
-        ["Moon Bo-gyeong", 1]
-      ],
-      "strikeouts": [
-        ["Im Chan-kyu", 7],
-        ["Choi Dong-hwan", 1],
-        ["Yoo Young-chan", 2],
-        ["Lee In-bok", 2]
-      ]
+      "save": null
+    },
+    {
+      "source": "https://www.rebas.tw/api/seasons/CPBL-2025-JO/games/Lco33",
+      "date": "2025-07-04",
+      "park": 900005,
+      "parkName": "Chengcing Lake Baseball Stadium",
+      "level": "CPBL",
+      "series": null,
+      "night": true,
+      "crowd": 9214,
+      "away": {
+        "logo": "brothers.svg",
+        "name": "CTBC Brothers",
+        "abbr": "CTB",
+        "innings": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rhe": [0, 8, 1]
+      },
+      "home": {
+        "logo": "tsg-hawks.svg",
+        "name": "TSG Hawks",
+        "abbr": "TSG",
+        "innings": [0, 1, 1, 0, 0, 0, 0, 0, null],
+        "rhe": [2, 10, 0]
+      },
+      "win": "Bradin Hagens",
+      "loss": "Nivaldo Rodríguez",
+      "save": "Lin Shi-xiang"
+    },
+    {
+      "source": "https://www.rebas.tw/api/seasons/CPBL-2025-JO/games/Dkokq",
+      "date": "2025-07-16",
+      "park": 900006,
+      "parkName": "Xinzhuang Baseball Stadium",
+      "level": "CPBL",
+      "series": null,
+      "night": true,
+      "crowd": 10132,
+      "away": {
+        "logo": "guardians.svg",
+        "name": "Fubon Guardians",
+        "abbr": "FBG",
+        "innings": [0, 0, 0, 3, 0, 0, 0, 0, 0],
+        "rhe": [3, 8, 2]
+      },
+      "home": {
+        "logo": "uni-lions.svg",
+        "name": "Uni-Lions",
+        "abbr": "UNI",
+        "innings": [1, 0, 1, 0, 0, 0, 4, 0, null],
+        "rhe": [6, 6, 0]
+      },
+      "win": "Wu Cheng-yu",
+      "loss": "Li Wu Yung-qin",
+      "save": "Chen Yun-wen"
+    },
+    {
+      "source": "https://www.rebas.tw/api/seasons/CPBL-2025-JO/games/jA4r9",
+      "date": "2025-08-02",
+      "park": 900004,
+      "parkName": "Taipei Dome",
+      "level": "CPBL",
+      "series": null,
+      "night": true,
+      "crowd": 40000,
+      "away": {
+        "logo": "monkeys.svg",
+        "name": "Rakuten Monkeys",
+        "abbr": "RKM",
+        "innings": [3, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rhe": [3, 7, 1]
+      },
+      "home": {
+        "logo": "brothers.svg",
+        "name": "CTBC Brothers",
+        "abbr": "CTB",
+        "innings": [0, 0, 0, 0, 0, 0, 0, 0, 3, 1],
+        "rhe": [4, 5, 0]
+      },
+      "win": "Lu Yen-ching",
+      "loss": "Chen Kuan-yu",
+      "save": null
+    },
+    {
+      "source": "https://www.rebas.tw/api/seasons/CPBL-2025-JO/games/KfK0m",
+      "date": "2025-08-09",
+      "park": 900005,
+      "parkName": "Chengcing Lake Baseball Stadium",
+      "level": "CPBL",
+      "series": null,
+      "night": false,
+      "crowd": 8135,
+      "away": {
+        "logo": "tsg-hawks.svg",
+        "name": "TSG Hawks",
+        "abbr": "TSG",
+        "innings": [0, 4, 1, 0, 1, 0, 2, 0, 0],
+        "rhe": [8, 12, 0]
+      },
+      "home": {
+        "logo": "uni-lions.svg",
+        "name": "Uni-Lions",
+        "abbr": "UNI",
+        "innings": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rhe": [0, 3, 0]
+      },
+      "win": "Bradin Hagens",
+      "loss": "Brock Dykxhoorn",
+      "save": null
     }
   ]
 }
