@@ -1,28 +1,29 @@
 // ---- The coffees. Coordinates are [longitude, latitude]. ----
+// Families group notes that taste alike. The color is only for notes that aren't in NOTE_COLORS yet.
 const FAMILIES = {
-  floral: "#cfa9fe",
-  berry: "#eb4993",
-  citrus: "#fcd208",
-  "tree fruit": "#ff9857",
-  tropical: "#1e96c3",
-  sweet: "#b57f01",
-  chocolate: "#8e5853",
-  tea: "#6ac897",
-  "nut and spice": "#e3ddcd",
+  floral: "#e86fa5",
+  berry: "#dc2f4f",
+  citrus: "#ffc21a",
+  "tree fruit": "#ff8a55",
+  tropical: "#ffb01f",
+  sweet: "#c98a2e",
+  chocolate: "#8f5643",
+  tea: "#62a854",
+  "nut and spice": "#e2c7a4",
 };
-// Each note's own shade of its family color. A note not listed here gets the plain family color.
-const SHADES = {
-  "Opal apple": "#ff8a6b", Pear: "#ff9a52", Cherry: "#ff8066", Peach: "#ff8f5e", "Green apple": "#f7b45a", "Grilled peach": "#ff9040", // tree fruit
-  "Tropical fruit": "#1e96c3", "Pink guava": "#5fb4e6", Lychee: "#3fa5d6", // tropical
-  Walnut: "#d8ccb4", Cinnamon: "#e0c4ae", Almond: "#f3ead6", "Roasted nuts": "#dcd8cc", // nut and spice
-  "Red grape": "#d23f92", Strawberry: "#ff4f80", Berries: "#eb4993", // berry
-  Yuzu: "#e6d62a", Lemon: "#ffdf26", Orange: "#ffc21a", // citrus
-  Panela: "#b57f01", Toffee: "#b38212", // sweet
-  "Dark chocolate": "#8a5052", Cacao: "#8e5853", "Milk chocolate": "#98605a", // chocolate
-  Hibiscus: "#e3a0f3", Jasmine: "#cfa9fe", // floral
-  "Green tea": "#6ac897", "Earl Grey": "#74cf8c", // tea
+// Each note is the color of the real thing, like the outer ring of a coffee taster's flavor wheel.
+const NOTE_COLORS = {
+  "Opal apple": "#f59a2e", Pear: "#cfd84a", Cherry: "#dc2440", Peach: "#ff8a55", "Green apple": "#b0dc3a", "Grilled peach": "#ff8f4a", // tree fruit
+  "Tropical fruit": "#ffb01f", "Pink guava": "#ff94a6", Lychee: "#fbd0da", // tropical
+  Walnut: "#d9c3a0", Cinnamon: "#99542c", Almond: "#eddcc8", "Roasted nuts": "#e2c7a4", // nut and spice
+  "Red grape": "#a94bb0", Strawberry: "#ff3b62", Berries: "#c9225c", // berry
+  Yuzu: "#f7e03a", Lemon: "#ffe72e", Orange: "#ff8a1f", // citrus
+  Panela: "#a8642c", Toffee: "#c98a2e", // sweet
+  "Dark chocolate": "#8a5646", Cacao: "#8f5643", "Milk chocolate": "#b4732e", // chocolate
+  Hibiscus: "#dc3a78", Jasmine: "#f8efcf", // floral
+  "Green tea": "#62a854", "Earl Grey": "#a99bc4", // tea
 };
-const noteColor = ([name, family]) => SHADES[name] || FAMILIES[family];
+const noteColor = ([name, family]) => NOTE_COLORS[name] || FAMILIES[family];
 const ROASTERS = {
   rogers: { city: "Rogers, Arkansas", country: "United States", name: "Onyx Coffee Lab", at: [-94.1, 36.3] },
   osaka: { city: "Osaka", country: "Japan", name: "LiLo Coffee Roasters", at: [135.5, 34.7] },
