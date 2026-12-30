@@ -75,7 +75,7 @@ nav_order: 5
         display: none !important;
       }
       .wrap {
-        max-width: 1040px;
+        max-width: 1360px;
         margin: 0 auto;
         padding: 0 20px 72px;
       }
@@ -384,6 +384,11 @@ nav_order: 5
         stroke-width: 1.5;
         stroke-linejoin: round;
       }
+      #map .frame {
+        fill: var(--wall);
+        stroke: var(--seam);
+        stroke-width: 1.5;
+      }
       #map .borders {
         fill: none;
         stroke: var(--wall);
@@ -498,7 +503,7 @@ nav_order: 5
           grid-template-columns: minmax(0, 1fr);
         }
         #map {
-          aspect-ratio: 100 / 135;
+          aspect-ratio: 100 / 164;
         }
         #park-list {
           columns: 1;
@@ -786,10 +791,10 @@ nav_order: 5
         function draw() {
           const width = $("map").clientWidth;
           const small = matchMedia("(max-width: 720px)").matches;
-          const height = width * (small ? 1.35 : 0.48); // same shape as #map in the CSS
-          const unit = small ? 11 : 19; // radius of a park with one game, near enough
+          const height = width * (small ? 1.64 : 0.48); // same shape as #map in the CSS
+          const unit = small ? 11 : Math.max(13, Math.min(19, width * 0.016)); // radius of a park with one game, near enough
           // Asia sits across the Pacific from the US, or below it on a phone.
-          const usLeft = small ? 0 : width * 0.25;
+          const usLeft = small ? 0 : width * 0.27;
           const usBottom = small ? width * 0.72 : height;
           const flat = d3.geoAlbers().fitExtent(
             [
@@ -798,28 +803,42 @@ nav_order: 5
             ],
             land
           );
+          // Taiwan is drawn larger than the rest, in a frame of its own, so its parks have room.
+          const [taiwan, neighbors] = [true, false].map((is) => ({
+            type: "FeatureCollection",
+            features: asia.features.filter((f) => (f.properties.name === "Taiwan") === is),
+          }));
+          const frame = small
+            ? { x: 1, y: height - width * 0.44 - 1, width: width * 0.46, height: width * 0.44 }
+            : { x: 1, y: height * 0.52, width: usLeft * 0.72, height: height * 0.47 };
           const flatAsia = d3.geoMercator().fitExtent(
             small
               ? [
-                  [width * 0.2, usBottom + 8],
-                  [width * 0.8, height - unit * 3.5], // room under Taiwan for its pins and name
+                  [width * 0.24, usBottom + 8],
+                  [width * 0.84, height - width * 0.4],
                 ]
               : [
-                  [unit * 2.2, height * 0.16],
-                  [usLeft - 8, height * 0.84],
+                  [unit * 2, unit],
+                  [usLeft - unit, height * 0.5],
                 ],
-            asia
+            neighbors
+          );
+          const flatTaiwan = d3.geoMercator().fitExtent(
+            [
+              [frame.x + unit * 0.8, frame.y + unit * 0.8],
+              [frame.x + frame.width - unit * 1.7, frame.y + frame.height - unit * 0.8],
+            ],
+            taiwan
           );
           const path = d3.geoPath(flat);
           const pathAsia = d3.geoPath(flatAsia);
-          const label = (name, at, anchor) => {
-            const [x, y] = flatAsia(at);
+          const name = (textContent, [x, y], anchor) => {
             const el = svg("text", { class: "country", x, y, "text-anchor": anchor });
-            el.textContent = name;
+            el.textContent = textContent;
             return el;
           };
           const pins = ids.map((id) => {
-            const [x, y] = (PARKS[id].at[0] > 0 ? flatAsia : flat)(PARKS[id].at);
+            const [x, y] = (PARKS[id].at[0] < 0 ? flat : PARKS[id].city.endsWith("Taiwan") ? flatTaiwan : flatAsia)(PARKS[id].at);
             return { id, x, y, spot: [x, y], n: visits(id), r: unit * (0.78 + 0.24 * Math.sqrt(visits(id))) };
           });
           // Push neighbors apart so no logo covers another. A line leads back to the real spot.
@@ -829,11 +848,6 @@ nav_order: 5
             .force("apart", d3.forceCollide((p) => p.r + (small ? 2 : 4)).iterations(6))
             .stop()
             .tick(300);
-
-          // Taiwan is small enough for its pins to hide it, so its name goes below them.
-          const taiwan = label("Taiwan", [121, 22], "middle");
-          const low = pins.filter((p) => PARKS[p.id].city.endsWith("Taiwan")).map((p) => p.y + p.r);
-          taiwan.setAttribute("y", Math.max(Number(taiwan.getAttribute("y")), ...low) + (small ? 15 : 20));
 
           const stripe = small ? 14 : 30;
           $("map").setAttribute("viewBox", `0 0 ${width} ${height}`);
@@ -850,10 +864,12 @@ nav_order: 5
             ),
             svg("path", { class: "land", d: path(land) }),
             svg("path", { class: "borders", d: path(borders) }),
-            svg("path", { class: "land", d: pathAsia(asia) }),
-            taiwan,
-            label("Japan", [141.8, 36], "start"),
-            label("Korea", [125.7, 35], "end"),
+            svg("path", { class: "land", d: pathAsia(neighbors) }),
+            svg("rect", { class: "frame", ...frame, rx: 3 }),
+            svg("path", { class: "land", d: d3.geoPath(flatTaiwan)(taiwan) }),
+            name("Taiwan", [frame.x + (small ? 8 : 12), frame.y + (small ? 20 : 26)], "start"),
+            name("Japan", flatAsia([141.8, 36]), "start"),
+            name("Korea", flatAsia([125.7, 35]), "end"),
             ...pins.map((p) => svg("line", { class: "lead", "data-park": p.id, x1: p.spot[0], y1: p.spot[1], x2: p.x, y2: p.y })),
             ...pins.map((p) => svg("circle", { class: "spot", "data-park": p.id, cx: p.spot[0], cy: p.spot[1], r: small ? 2 : 3 })),
             ...pins.map((p) => {
