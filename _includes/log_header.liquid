@@ -13,10 +13,41 @@
       </li>
       {% assign links = site.pages | where: 'nav', true | sort: 'nav_order' %}
       {% for p in links %}
-        <li>
-          <a href="{{ p.url | relative_url }}" aria-current="{% if p.url == page.url %}page{% endif %}">{{ p.title }}</a>
-        </li>
+        {% if p.dropdown %}
+          {% assign here = p.children | where: 'permalink', page.url | first %}
+          <li class="group{% if here %} here{% endif %}">
+            <button type="button" aria-expanded="false" aria-controls="menu-{{ p.title }}">{{ p.title }}</button>
+            <span>{{ p.title }}</span>
+            <ul id="menu-{{ p.title }}">
+              {% for child in p.children %}
+                <li>
+                  <a href="{{ child.permalink | relative_url }}" aria-current="{% if child.permalink == page.url %}page{% endif %}">
+                    {{- child.title -}}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% else %}
+          <li>
+            <a href="{{ p.url | relative_url }}" aria-current="{% if p.url == page.url %}page{% endif %}">{{ p.title }}</a>
+          </li>
+        {% endif %}
       {% endfor %}
     </ul>
   </nav>
 </header>
+<script>
+  for (const group of document.querySelectorAll('.site .group')) {
+    const button = group.querySelector('button');
+    const open = (yes) => button.setAttribute('aria-expanded', yes);
+    button.onclick = () => open(button.getAttribute('aria-expanded') !== 'true');
+    document.addEventListener('click', (e) => group.contains(e.target) || open(false));
+    group.addEventListener('focusout', (e) => e.relatedTarget && !group.contains(e.relatedTarget) && open(false));
+    group.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      open(false);
+      button.focus();
+    });
+  }
+</script>
