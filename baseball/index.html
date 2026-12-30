@@ -1,0 +1,783 @@
+---
+layout: null
+permalink: /baseball/
+title: baseball
+nav: true
+nav_order: 5
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f6f5ec'/%3E%3Cpath d='M22 15Q44 50 22 85M78 15Q56 50 78 85' fill='none' stroke='%23d8402f' stroke-width='6'/%3E%3C/svg%3E"
+    />
+    <title>Baseball log</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=Roboto:wght@300;400;700&display=swap"
+    />
+    <style>
+      /* A hand-operated scoreboard: painted green wall, dark slots, chalk-white number plates. */
+      :root {
+        color-scheme: dark;
+        --wall: #1d4b3c;
+        --slot: #12342a;
+        --seam: #3d6d5c;
+        --chalk: #f6f5ec;
+        --soft: #bdd2c6;
+        --pole: #ffd23f; /* foul-pole yellow */
+        --plate: "Barlow Condensed", "Arial Narrow", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--wall);
+        color: var(--chalk);
+        font:
+          400 1rem/1.55 Barlow,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--pole);
+        outline-offset: 2px;
+      }
+      h1,
+      h2,
+      p,
+      ol {
+        margin: 0;
+      }
+      h1 {
+        font: 600 1.6rem/40px var(--plate);
+      }
+      h2 {
+        font: 600 1.7rem/1.2 var(--plate);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px 72px;
+      }
+
+      /* The same row as the rest of the site (see _includes/log_header.liquid), in this page's colors. */
+      .site {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 8px 16px;
+        background: var(--slot);
+        border-bottom: 1px solid var(--seam);
+        font:
+          300 1rem/24px Roboto,
+          sans-serif;
+      }
+      .site nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 930px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+      .site a {
+        display: block;
+        padding: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .site a:hover,
+      .site a[aria-current="page"] {
+        color: var(--pole);
+      }
+      .site a[aria-current="page"] {
+        font-weight: 400;
+      }
+      .site ul {
+        display: flex;
+        list-style: none;
+        margin: 0 90px 0 0; /* where the other pages have search and the theme switch, so the links don't jump */
+        padding: 0;
+      }
+      #menu {
+        display: none;
+        padding: 8px;
+      }
+      #menu i {
+        display: block;
+        width: 22px;
+        height: 2px;
+        margin: 4px 0;
+        background: currentColor;
+      }
+      @media (max-width: 640px) {
+        #menu {
+          display: block;
+        }
+        .site ul {
+          display: none;
+          width: 100%;
+          margin: 0;
+          text-align: right;
+        }
+        #menu[aria-expanded="true"] + ul {
+          display: block;
+        }
+      }
+
+      /* Scoreboard */
+      .board {
+        margin-top: 28px;
+      }
+      .board-top {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+      .board-top p {
+        color: var(--soft);
+      }
+      .turn {
+        display: flex;
+        gap: 8px;
+        flex: none;
+      }
+      .turn button {
+        padding: 8px 14px;
+        border-radius: 4px;
+        background: var(--slot);
+        font-weight: 500;
+      }
+      .turn button:hover {
+        background: var(--seam);
+      }
+      .turn button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .line {
+        overflow-x: auto;
+      }
+      .line table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 5px 6px;
+        font-family: var(--plate);
+        font-weight: 600;
+        text-align: center;
+      }
+      .line th {
+        font-weight: 500;
+        font-size: 1.15rem;
+        color: var(--soft);
+      }
+      .line tbody th {
+        width: 30%;
+        padding-right: 12px;
+        color: var(--chalk);
+        font-size: 1.9rem;
+        font-weight: 600;
+        line-height: 1.05;
+        text-align: left;
+      }
+      .line td {
+        min-width: 24px;
+        height: 58px;
+        background: var(--slot);
+        border-radius: 3px;
+        font-size: 2.1rem;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .line td.zero {
+        color: var(--soft);
+      }
+      .line td.runs {
+        background: var(--chalk);
+        color: var(--slot);
+      }
+      .line tr .gap {
+        border-left: 10px solid transparent; /* sets the totals apart from the innings */
+        background-clip: padding-box;
+      }
+      .line abbr {
+        display: none;
+        text-decoration: none;
+      }
+      .story {
+        display: grid;
+        gap: 2px;
+        align-content: start;
+        margin-top: 12px;
+        min-height: 5em; /* so the seasons below stay put from game to game */
+      }
+
+      /* Seasons */
+      section {
+        margin-top: 44px;
+      }
+      .key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        margin: 6px 0 14px;
+        color: var(--soft);
+      }
+      .key span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mark {
+        display: block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+      }
+      .won .mark {
+        background: var(--pole);
+      }
+      .lost .mark {
+        border: 3px solid var(--chalk);
+      }
+      .other .mark {
+        width: 8px;
+        height: 8px;
+        background: var(--soft);
+      }
+      .months,
+      .year {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+      }
+      .months div {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        color: var(--soft);
+        font-size: 0.9rem;
+      }
+      .year > button {
+        font: 600 1.35rem/36px var(--plate);
+        text-align: left;
+      }
+      .year > button:hover,
+      .year > button[aria-pressed="true"] {
+        color: var(--pole);
+      }
+      .year > button[aria-pressed="true"] {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .track {
+        position: relative;
+        height: 36px;
+        background: linear-gradient(var(--seam), var(--seam)) center / 100% 1px no-repeat;
+      }
+      .game {
+        position: absolute;
+        top: 2px;
+        width: 16px;
+        height: 32px;
+        margin-left: -8px;
+        display: grid;
+        place-items: center;
+      }
+      .game .mark {
+        box-shadow: 0 0 0 2px var(--wall);
+      }
+      .game.lost .mark {
+        background: var(--wall);
+      }
+      .game:hover .mark {
+        transform: scale(1.25);
+      }
+      .game[aria-pressed="true"] .mark {
+        outline: 2px solid var(--chalk);
+        outline-offset: 3px;
+      }
+      .game.dim {
+        opacity: 0.22;
+      }
+      .tip {
+        position: absolute;
+        z-index: 5;
+        max-width: 260px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        background: var(--chalk);
+        color: var(--slot);
+        font-size: 0.95rem;
+        line-height: 1.35;
+        pointer-events: none;
+      }
+
+      /* Totals and filter */
+      .totals {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        margin-top: 24px;
+        padding: 12px 16px;
+        border-radius: 4px;
+        background: var(--slot);
+        font-size: 1.1rem;
+      }
+      .totals button {
+        color: var(--pole);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Parks */
+      .parks {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 14px;
+      }
+      #map {
+        display: block;
+        width: 100%;
+        height: auto;
+        align-self: start;
+        position: sticky; /* stays beside the longer list */
+        top: 76px;
+      }
+      #map path {
+        fill: var(--slot);
+        stroke: var(--wall);
+        stroke-width: 1.5;
+      }
+      #map circle {
+        fill: var(--pole);
+        stroke: var(--slot);
+        stroke-width: 2;
+        cursor: pointer;
+      }
+      #map circle.dim {
+        fill: var(--seam);
+      }
+      .plain {
+        list-style: none;
+        padding: 0;
+      }
+      #park-list button {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        width: 100%;
+        padding: 3px 8px;
+        border-radius: 3px;
+        text-align: left;
+      }
+      #park-list button:hover {
+        background: var(--slot);
+      }
+      #park-list button[aria-pressed="true"] {
+        background: var(--chalk);
+        color: var(--slot);
+      }
+      #park-list .none {
+        opacity: 0.6;
+      }
+      #park-list b,
+      .leaders b {
+        font: 600 1.25rem/1.2 var(--plate);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Players */
+      .leaders {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 48px;
+      }
+      .leaders li {
+        display: grid;
+        grid-template-columns: 10.5em 1fr;
+        align-items: center;
+        gap: 10px;
+        padding: 3px 0;
+      }
+      .leaders ol {
+        margin-top: 10px;
+      }
+      .leaders .bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .leaders i {
+        height: 14px;
+        border-radius: 0 4px 4px 0;
+        background: var(--soft);
+      }
+
+      @media (max-width: 720px) {
+        .parks,
+        .leaders {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #map {
+          position: static;
+        }
+        .board-top {
+          align-items: start;
+          flex-direction: column;
+        }
+        .line table {
+          border-spacing: 2px 4px;
+        }
+        .line tbody th {
+          width: auto;
+          padding-right: 4px;
+          font-size: 1.4rem;
+        }
+        .line tbody th span {
+          display: none;
+        }
+        .line abbr {
+          display: inline;
+        }
+        .line td {
+          min-width: 21px;
+          height: 42px;
+          font-size: 1.45rem;
+        }
+        .line tr .gap {
+          border-left-width: 4px;
+        }
+        .story {
+          min-height: 9em;
+        }
+        .months,
+        .year {
+          grid-template-columns: 48px 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    {% include log_header.liquid title="Baseball log" %}
+    <main class="wrap">
+      <div class="board">
+        <div class="board-top">
+          <div aria-live="polite">
+            <h2 id="where"></h2>
+            <p id="when"></p>
+          </div>
+          <div class="turn">
+            <button type="button" id="prev">Earlier game</button>
+            <button type="button" id="next">Later game</button>
+          </div>
+        </div>
+        <div class="line" id="line" tabindex="0" role="region" aria-label="Runs by inning"></div>
+        <div class="story" id="story"></div>
+      </div>
+
+      <section>
+        <h2>Every game I've been to</h2>
+        <div class="key">
+          <span class="won"><i class="mark"></i>Mariners won</span>
+          <span class="lost"><i class="mark"></i>Mariners lost</span>
+          <span class="other"><i class="mark"></i>Mariners not playing</span>
+        </div>
+        <div class="months" aria-hidden="true">
+          <span></span>
+          <div><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+        </div>
+        <div id="years"></div>
+        <div class="totals" aria-live="polite">
+          <span id="totals"></span>
+          <button type="button" id="clear" hidden>Show all games</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Ballparks</h2>
+        <div class="parks">
+          <svg
+            id="map"
+            viewBox="0 0 975 610"
+            role="img"
+            aria-label="Map of the ballparks, larger where I've seen more games. The list has the same counts."
+          ></svg>
+          <ol class="plain" id="park-list"></ol>
+        </div>
+      </section>
+
+      <section class="leaders">
+        <div>
+          <h2>Most home runs in front of me</h2>
+          <ol class="plain" id="homers"></ol>
+        </div>
+        <div>
+          <h2>Most strikeouts in front of me</h2>
+          <ol class="plain" id="strikeouts"></ol>
+        </div>
+      </section>
+      <div class="tip" id="tip" hidden></div>
+    </main>
+
+    <script src="data.js"></script>
+    <script>
+      const TEAM = "Seattle Mariners";
+      const $ = (id) => document.getElementById(id);
+      const make = (tag, props = {}, ...kids) => {
+        const el = Object.assign(document.createElement(tag), props);
+        el.append(...kids);
+        return el;
+      };
+      const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1));
+      const plural = (n, word) => `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
+      const day = (g, options) => new Date(g.date + "T12:00:00").toLocaleDateString("en-US", options);
+      const year = (g) => g.date.slice(0, 4);
+
+      $("menu").onclick = ({ currentTarget: b }) => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
+
+      // "won", "lost" or "other", from the Mariners' side
+      function result(g) {
+        const mine = [g.home, g.away].find((t) => t.name === TEAM);
+        if (!mine) return "other";
+        const theirs = mine === g.home ? g.away : g.home;
+        return mine.rhe[0] > theirs.rhe[0] ? "won" : "lost";
+      }
+      const score = (g) => `${g.away.name} ${g.away.rhe[0]}, ${g.home.name} ${g.home.rhe[0]}`;
+
+      let current = GAMES.length - 1;
+      let park = null;
+      let season = null;
+      const fits = (g) => (!park || g.park === park) && (!season || year(g) === season);
+
+      // ---- Scoreboard ----
+      function drawBoard() {
+        const g = GAMES[current];
+        $("where").textContent = g.parkName;
+        $("when").textContent =
+          day(g, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) +
+          (g.night ? ", night game" : ", day game") +
+          (g.level === "MLB" ? "" : `, ${g.level}`) +
+          (g.series ? `, ${g.series}` : "");
+
+        const innings = g.home.innings.map((_, i) => i + 1);
+        const head = make("tr", {}, make("td", { className: "corner" }));
+        head.firstChild.style.cssText = "background:none;height:auto";
+        [...innings, "R", "H", "E"].forEach((t) => head.append(make("th", { scope: "col", textContent: t, className: t === "R" ? "gap" : "" })));
+        const row = (t) =>
+          make(
+            "tr",
+            {},
+            make("th", { scope: "row" }, make("span", { textContent: t.name }), make("abbr", { title: t.name, textContent: t.abbr })),
+            ...t.innings.map((r) => make("td", { textContent: r ?? "x", className: r ? "" : "zero" })),
+            ...t.rhe.map((n, i) => make("td", { textContent: n, className: i ? "" : "runs gap" }))
+          );
+        $("line").replaceChildren(make("table", {}, make("thead", {}, head), make("tbody", {}, row(g.away), row(g.home))));
+
+        const story = [
+          g.homers.length ? `Home runs: ${list(g.homers.map(([name, n]) => (n > 1 ? `${name} (${n})` : name)))}.` : "No home runs.",
+          g.win && g.loss && `${g.win} got the win, ${g.loss} took the loss${g.save ? ` and ${g.save} got the save` : ""}.`,
+          g.crowd && `${g.crowd.toLocaleString("en-US")} people in the park.`,
+        ];
+        $("story").replaceChildren(...story.filter(Boolean).map((textContent) => make("p", { textContent })));
+      }
+
+      // ---- Seasons ----
+      const first = 2; // March
+      const spots = []; // one per game: its button, its row and how far along the season it is
+      for (const y of [...new Set(GAMES.map(year))]) {
+        const track = make("div", { className: "track" });
+        const label = make("button", { type: "button", textContent: y, onclick: () => ((season = season === y ? null : y), filter()) });
+        label.setAttribute("aria-label", `Only ${y}`);
+        label.dataset.year = y;
+        $("years").append(make("div", { className: "year" }, label, track));
+        GAMES.forEach((g, i) => {
+          if (year(g) !== y) return;
+          const [, m, d] = g.date.split("-").map(Number);
+          const b = make("button", { type: "button", className: `game ${result(g)}` }, make("i", { className: "mark" }));
+          const text = `${day(g, { month: "long", day: "numeric", year: "numeric" })}: ${score(g)}, ${g.parkName}`;
+          b.setAttribute("aria-label", text);
+          b.onclick = () => choose(i);
+          tip(b, text);
+          track.append(b);
+          spots[i] = { b, track, at: (m - 1 - first + (d - 1) / new Date(y, m, 0).getDate()) / 8 };
+        });
+      }
+      // Put each game at its date, then nudge neighbors apart so every one can be seen and tapped.
+      function place() {
+        for (const track of new Set(spots.map((s) => s.track))) {
+          const row = spots.filter((s) => s.track === track);
+          const width = track.clientWidth;
+          const step = 18;
+          const x = row.map((s) => s.at * width);
+          x.forEach((_, i) => (x[i] = Math.max(x[i], i ? x[i - 1] + step : 8)));
+          for (let i = x.length - 1; i >= 0; i--) x[i] = Math.min(x[i], i === x.length - 1 ? width - 8 : x[i + 1] - step);
+          row.forEach((s, i) => (s.b.style.left = `${x[i]}px`));
+        }
+      }
+      new ResizeObserver(place).observe($("years"));
+
+      const inView = () => GAMES.map((_, i) => i).filter((i) => fits(GAMES[i]));
+      function choose(i, focus = false) {
+        current = i;
+        drawBoard();
+        const shown = inView();
+        $("prev").disabled = !shown.some((k) => k < i);
+        $("next").disabled = !shown.some((k) => k > i);
+        spots.forEach(({ b }, k) => {
+          b.setAttribute("aria-pressed", k === i);
+          b.tabIndex = k === i ? 0 : -1; // one tab stop; the arrow keys move between games
+          b.classList.toggle("dim", !fits(GAMES[k]));
+        });
+        if (focus) spots[i].b.focus();
+      }
+      function step(by, focus) {
+        const shown = inView();
+        const to = by > 0 ? shown.find((k) => k > current) : shown.findLast((k) => k < current);
+        if (to !== undefined) choose(to, focus);
+      }
+      $("prev").onclick = () => step(-1);
+      $("next").onclick = () => step(1);
+      $("years").onkeydown = (e) => {
+        const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+        if (!by || !e.target.classList.contains("game")) return;
+        e.preventDefault();
+        step(by, true);
+      };
+
+      // ---- Tooltip ----
+      function tip(el, text) {
+        const show = () => {
+          const box = $("tip");
+          box.textContent = text;
+          box.hidden = false;
+          const at = el.getBoundingClientRect();
+          const left = Math.min(
+            Math.max(8, at.left + at.width / 2 - box.offsetWidth / 2),
+            document.documentElement.clientWidth - box.offsetWidth - 8
+          );
+          box.style.left = `${left + scrollX}px`;
+          box.style.top = `${at.top + scrollY - box.offsetHeight - 4}px`;
+        };
+        const hide = () => ($("tip").hidden = true);
+        el.addEventListener("pointerenter", show);
+        el.addEventListener("focus", show);
+        el.addEventListener("pointerleave", hide);
+        el.addEventListener("blur", hide);
+      }
+
+      // ---- Parks ----
+      const visits = (id, games = GAMES) => games.filter((g) => g.park === id).length;
+      const ids = Object.keys(PARKS)
+        .map(Number)
+        .sort((a, b) => visits(b) - visits(a) || PARKS[a].name.localeCompare(PARKS[b].name));
+      const pickPark = (id) => ((park = park === id ? null : id), filter());
+      for (const id of ids) {
+        const b = make("button", { type: "button", onclick: () => pickPark(id) }, make("span", { textContent: PARKS[id].name }), make("b"));
+        b.dataset.park = id;
+        tip(b, PARKS[id].city);
+        $("park-list").append(make("li", {}, b));
+      }
+      async function drawMap() {
+        const [{ geoAlbersUsa, geoPath }, { feature }, us] = await Promise.all([
+          import("https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/+esm"),
+          import("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"),
+          fetch("https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json").then((r) => r.json()),
+        ]);
+        const flat = geoAlbersUsa().scale(1300).translate([487.5, 305]);
+        const svg = (tag, attrs) => {
+          const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          for (const k in attrs) el.setAttribute(k, attrs[k]);
+          return el;
+        };
+        $("map").append(svg("path", { d: geoPath(flat)(feature(us, us.objects.states)) }));
+        // Busiest park first, so the small dots near it land on top.
+        for (const id of ids) {
+          const [cx, cy] = flat(PARKS[id].at);
+          const dot = svg("circle", { cx, cy, r: 7 * Math.sqrt(visits(id)), "data-park": id });
+          dot.onclick = () => pickPark(id);
+          tip(dot, `${PARKS[id].name}, ${PARKS[id].city}: ${plural(visits(id), "game")}`);
+          $("map").append(dot);
+        }
+        filter();
+      }
+
+      // ---- Totals and leaders ----
+      function leaders(id, games, key) {
+        const sums = new Map();
+        for (const g of games) for (const [name, n] of g[key]) sums.set(name, (sums.get(name) || 0) + n);
+        const top = [...sums].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+        $(id).replaceChildren(
+          ...top.map(([name, n]) => {
+            const bar = make("i");
+            bar.style.width = `${(n / top[0][1]) * 80}%`;
+            return make("li", {}, make("span", { textContent: name }), make("span", { className: "bar" }, bar, make("b", { textContent: n })));
+          })
+        );
+        if (!top.length) $(id).append(make("li", { textContent: "None in these games" }));
+        return [...sums.values()].reduce((a, b) => a + b, 0);
+      }
+      function filter() {
+        const games = GAMES.filter(fits);
+        const hr = leaders("homers", games, "homers");
+        const k = leaders("strikeouts", games, "strikeouts");
+        const won = games.filter((g) => result(g) === "won").length;
+        const lost = games.filter((g) => result(g) === "lost").length;
+        const scope = (park ? ` at ${PARKS[park].name}` : "") + (season ? ` in ${season}` : "");
+        const stops = new Set(games.map((g) => g.park)).size;
+        $("totals").textContent = games.length
+          ? `${plural(games.length, "game")}${scope || ` at ${stops} ballparks`}. ` +
+            (won + lost ? `The Mariners are ${won}–${lost} with me there. ` : "") +
+            `${plural(hr, "home run")}, ${plural(k, "strikeout")}.`
+          : `No games${scope}.`;
+        $("clear").hidden = !park && !season;
+        document.querySelectorAll("[data-year]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.year === season));
+        document.querySelectorAll("#park-list button").forEach((b) => {
+          const id = Number(b.dataset.park);
+          const n = visits(id, season ? GAMES.filter((g) => year(g) === season) : GAMES);
+          b.lastChild.textContent = n;
+          b.classList.toggle("none", !n);
+          b.setAttribute("aria-pressed", id === park);
+        });
+        document.querySelectorAll("#map circle").forEach((c) => c.classList.toggle("dim", !visits(Number(c.dataset.park), games)));
+        const shown = inView();
+        choose(!shown.length || shown.includes(current) ? current : shown.at(-1));
+      }
+      $("clear").onclick = () => {
+        park = season = null;
+        filter();
+      };
+
+      filter();
+      // The list beside the map has the same parks and counts, so the page still works without it.
+      drawMap().catch((e) => {
+        console.error(e);
+        $("map").remove();
+      });
+    </script>
+  </body>
+</html>
