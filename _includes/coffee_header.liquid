@@ -1,0 +1,19 @@
+{% comment %} The coffee log's own version of header.liquid, with links from the same page list. {% endcomment %}
+<header class="site">
+  <nav aria-label="Site">
+    <h1>Coffee log</h1>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><i></i><i></i><i></i></button>
+    <ul id="menu-links">
+      {% assign home = site.pages | where: 'permalink', '/' | first %}
+      <li>
+        <a href="{{ '/' | relative_url }}">{{ home.title }}</a>
+      </li>
+      {% assign links = site.pages | where: 'nav', true | sort: 'nav_order' %}
+      {% for p in links %}
+        <li>
+          <a href="{{ p.url | relative_url }}" aria-current="{% if p.url == page.url %}page{% endif %}">{{ p.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
