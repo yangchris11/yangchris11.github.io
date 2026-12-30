@@ -12,11 +12,7 @@ nav_order: 5
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f6f5ec'/%3E%3Cpath d='M22 15Q44 50 22 85M78 15Q56 50 78 85' fill='none' stroke='%23d8402f' stroke-width='6'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/svg+xml" href="bleachers.svg" />
     <title>Baseball log</title>
     <link
       rel="stylesheet"
@@ -66,6 +62,11 @@ nav_order: 5
       }
       h1 {
         font: 600 1.6rem/40px var(--plate);
+      }
+      h1 img {
+        height: 34px;
+        margin-right: 10px;
+        vertical-align: middle;
       }
       h2 {
         font: 600 1.7rem/1.2 var(--plate);
@@ -201,6 +202,12 @@ nav_order: 5
         font-weight: 600;
         line-height: 1.05;
         text-align: left;
+        white-space: nowrap;
+      }
+      .line .logo {
+        --size: 48px;
+        margin-right: 12px;
+        vertical-align: middle;
       }
       .line td {
         min-width: 24px;
@@ -353,45 +360,102 @@ nav_order: 5
       }
 
       /* Parks */
-      .parks {
-        display: grid;
-        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-        gap: 32px;
-        margin-top: 14px;
+      .logo {
+        flex: none;
+        display: inline-grid;
+        place-items: center;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: var(--chalk);
+      }
+      .logo img {
+        width: 88%;
+        height: 88%;
+        object-fit: contain;
       }
       #map {
         display: block;
         width: 100%;
-        height: auto;
-        align-self: start;
-        position: sticky; /* stays beside the longer list */
-        top: 76px;
+        aspect-ratio: 100 / 48; /* holds its place while the map loads */
+        margin: 8px 0 20px;
       }
-      #map path {
-        fill: var(--slot);
+      /* An outfield, mown in stripes */
+      #map .grass {
+        fill: #2b6a50;
+      }
+      #map .stripe {
+        fill: #32765a;
+      }
+      #map .land {
+        fill: url(#mown);
+        stroke: var(--chalk);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+      #map .borders {
+        fill: none;
         stroke: var(--wall);
+        stroke-opacity: 0.7;
+      }
+      #map .lead {
+        stroke: var(--chalk);
         stroke-width: 1.5;
       }
-      #map circle {
-        fill: var(--pole);
-        stroke: var(--slot);
-        stroke-width: 2;
+      #map .spot {
+        fill: var(--chalk);
+      }
+      #map .country {
+        fill: var(--chalk);
+        font: 500 16px var(--plate);
+      }
+      .pin {
         cursor: pointer;
       }
-      #map circle.dim {
-        fill: var(--seam);
+      .pin circle {
+        fill: var(--chalk);
+        stroke: var(--slot);
+        stroke-width: 1.5;
+      }
+      .pin:hover circle:first-child,
+      .pin.on circle:first-child {
+        stroke: var(--pole);
+        stroke-width: 4;
+      }
+      .pin .count {
+        fill: var(--pole);
+      }
+      .pin text {
+        fill: var(--slot);
+        font: 600 15px var(--plate);
+        text-anchor: middle;
+      }
+      #map .dim {
+        opacity: 0.25;
       }
       .plain {
         list-style: none;
         padding: 0;
       }
+      #park-list {
+        columns: 3;
+        column-gap: 28px;
+      }
+      #park-list li {
+        break-inside: avoid;
+      }
+      #park-list .logo {
+        --size: 30px;
+      }
+      #park-list span {
+        flex: 1;
+      }
       #park-list button {
         display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 12px;
+        align-items: center;
+        gap: 10px;
         width: 100%;
-        padding: 3px 8px;
+        padding: 4px 8px;
         border-radius: 3px;
         text-align: left;
       }
@@ -439,12 +503,17 @@ nav_order: 5
       }
 
       @media (max-width: 720px) {
-        .parks,
         .leaders {
           grid-template-columns: minmax(0, 1fr);
         }
         #map {
-          position: static;
+          aspect-ratio: 100 / 135;
+        }
+        #park-list {
+          columns: 1;
+        }
+        .pin text {
+          font-size: 10px;
         }
         .board-top {
           align-items: start;
@@ -458,6 +527,10 @@ nav_order: 5
           padding-right: 4px;
           font-size: 1.4rem;
         }
+        .line .logo {
+          --size: 20px;
+          margin-right: 3px;
+        }
         .line tbody th span {
           display: none;
         }
@@ -465,7 +538,7 @@ nav_order: 5
           display: inline;
         }
         .line td {
-          min-width: 21px;
+          min-width: 19px;
           height: 42px;
           font-size: 1.45rem;
         }
@@ -483,7 +556,7 @@ nav_order: 5
     </style>
   </head>
   <body>
-    {% include log_header.liquid title="Baseball log" %}
+    {% include log_header.liquid title="Baseball log" logo="bleachers.svg" %}
     <main class="wrap">
       <div class="board">
         <div class="board-top">
@@ -520,13 +593,8 @@ nav_order: 5
 
       <section>
         <h2>Ballparks</h2>
-        <div class="parks">
-          <svg
-            id="map"
-            viewBox="0 0 975 610"
-            role="img"
-            aria-label="Map of the ballparks, larger where I've seen more games. The list has the same counts."
-          ></svg>
+        <div>
+          <svg id="map" role="img" aria-label="Map of the ballparks, larger where I've seen more games. The list has the same counts."></svg>
           <ol class="plain" id="park-list"></ol>
         </div>
       </section>
@@ -553,6 +621,7 @@ nav_order: 5
         el.append(...kids);
         return el;
       };
+      const logo = (team) => make("i", { className: "logo" }, make("img", { src: `logos/${team.id}.png`, alt: "" }));
       const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1));
       const plural = (n, word) => `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
       const day = (g, options) => new Date(g.date + "T12:00:00").toLocaleDateString("en-US", options);
@@ -592,7 +661,7 @@ nav_order: 5
           make(
             "tr",
             {},
-            make("th", { scope: "row" }, make("span", { textContent: t.name }), make("abbr", { title: t.name, textContent: t.abbr })),
+            make("th", { scope: "row" }, logo(t), make("span", { textContent: t.name }), make("abbr", { title: t.name, textContent: t.abbr })),
             ...t.innings.map((r) => make("td", { textContent: r ?? "x", className: r ? "" : "zero" })),
             ...t.rhe.map((n, i) => make("td", { textContent: n, className: i ? "" : "runs gap" }))
           );
@@ -609,7 +678,9 @@ nav_order: 5
       // ---- Seasons ----
       const first = 2; // March
       const spots = []; // one per game: its button, its row and how far along the season it is
-      for (const y of [...new Set(GAMES.map(year))]) {
+      // Every year from first to last, so one without games (2020) still gets its empty line.
+      for (let n = Number(year(GAMES[0])); n <= Number(year(GAMES.at(-1))); n++) {
+        const y = String(n);
         const track = make("div", { className: "track" });
         const label = make("button", { type: "button", textContent: y, onclick: () => ((season = season === y ? null : y), filter()) });
         label.setAttribute("aria-label", `Only ${y}`);
@@ -695,35 +766,141 @@ nav_order: 5
       const ids = Object.keys(PARKS)
         .map(Number)
         .sort((a, b) => visits(b) - visits(a) || PARKS[a].name.localeCompare(PARKS[b].name));
+      // The team that plays there, for the park's logo
+      const homeTeam = (id) => GAMES.findLast((g) => g.park === id).home;
       const pickPark = (id) => ((park = park === id ? null : id), filter());
       for (const id of ids) {
-        const b = make("button", { type: "button", onclick: () => pickPark(id) }, make("span", { textContent: PARKS[id].name }), make("b"));
+        const b = make(
+          "button",
+          { type: "button", onclick: () => pickPark(id) },
+          logo(homeTeam(id)),
+          make("span", { textContent: PARKS[id].name }),
+          make("b")
+        );
         b.dataset.park = id;
         tip(b, PARKS[id].city);
         $("park-list").append(make("li", {}, b));
       }
-      async function drawMap() {
-        const [{ geoAlbersUsa, geoPath }, { feature }, us] = await Promise.all([
-          import("https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/+esm"),
-          import("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"),
+      const svg = (tag, attrs, ...kids) => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const k in attrs) el.setAttribute(k, attrs[k]);
+        el.append(...kids);
+        return el;
+      };
+      async function startMap() {
+        const [us, asia] = await Promise.all([
           fetch("https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json").then((r) => r.json()),
+          fetch("asia.json").then((r) => r.json()), // Taiwan, Japan and Korea, from Natural Earth by way of world-atlas
         ]);
-        const flat = geoAlbersUsa().scale(1300).translate([487.5, 305]);
-        const svg = (tag, attrs) => {
-          const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-          for (const k in attrs) el.setAttribute(k, attrs[k]);
-          return el;
-        };
-        $("map").append(svg("path", { d: geoPath(flat)(feature(us, us.objects.states)) }));
-        // Busiest park first, so the small dots near it land on top.
-        for (const id of ids) {
-          const [cx, cy] = flat(PARKS[id].at);
-          const dot = svg("circle", { cx, cy, r: 7 * Math.sqrt(visits(id)), "data-park": id });
-          dot.onclick = () => pickPark(id);
-          tip(dot, `${PARKS[id].name}, ${PARKS[id].city}: ${plural(visits(id), "game")}`);
-          $("map").append(dot);
+        // The lower 48: leave out Alaska, Hawaii and the territories.
+        const states = us.objects.states.geometries.filter((s) => s.id < 60 && s.id !== "02" && s.id !== "15");
+        const land = topojson.merge(us, states);
+        const borders = topojson.mesh(us, { type: "GeometryCollection", geometries: states }, (a, b) => a !== b);
+
+        function draw() {
+          const width = $("map").clientWidth;
+          const small = matchMedia("(max-width: 720px)").matches;
+          const height = width * (small ? 1.35 : 0.48); // same shape as #map in the CSS
+          const unit = small ? 11 : 19; // radius of a park with one game, near enough
+          // Asia sits across the Pacific from the US, or below it on a phone.
+          const usLeft = small ? 0 : width * 0.25;
+          const usBottom = small ? width * 0.72 : height;
+          const flat = d3.geoAlbers().fitExtent(
+            [
+              [usLeft + unit * 3, unit * 2.8], // room in the Pacific for the crowded West Coast
+              [width - unit, usBottom - unit],
+            ],
+            land
+          );
+          const flatAsia = d3.geoMercator().fitExtent(
+            small
+              ? [
+                  [width * 0.2, usBottom + 8],
+                  [width * 0.8, height - 8],
+                ]
+              : [
+                  [4, height * 0.16],
+                  [usLeft - 8, height * 0.84],
+                ],
+            asia
+          );
+          const path = d3.geoPath(flat);
+          const pathAsia = d3.geoPath(flatAsia);
+          const label = (name, at, anchor) => {
+            const [x, y] = flatAsia(at);
+            const el = svg("text", { class: "country", x, y, "text-anchor": anchor });
+            el.textContent = name;
+            return el;
+          };
+          const pins = ids.map((id) => {
+            const [x, y] = (PARKS[id].at[0] > 0 ? flatAsia : flat)(PARKS[id].at);
+            return { id, x, y, spot: [x, y], n: visits(id), r: unit * (0.78 + 0.24 * Math.sqrt(visits(id))) };
+          });
+          // Push neighbors apart so no logo covers another. A line leads back to the real spot.
+          d3.forceSimulation(pins)
+            .force("x", d3.forceX((p) => p.spot[0]).strength(0.12))
+            .force("y", d3.forceY((p) => p.spot[1]).strength(0.12))
+            .force("apart", d3.forceCollide((p) => p.r + (small ? 2 : 4)).iterations(6))
+            .stop()
+            .tick(300);
+
+          const stripe = small ? 14 : 30;
+          $("map").setAttribute("viewBox", `0 0 ${width} ${height}`);
+          $("map").replaceChildren(
+            svg(
+              "defs",
+              {},
+              svg(
+                "pattern",
+                { id: "mown", width: stripe * 2, height: stripe * 2, patternUnits: "userSpaceOnUse", patternTransform: "rotate(35)" },
+                svg("rect", { class: "grass", width: stripe * 2, height: stripe * 2 }),
+                svg("rect", { class: "stripe", width: stripe, height: stripe * 2 })
+              )
+            ),
+            svg("path", { class: "land", d: path(land) }),
+            svg("path", { class: "borders", d: path(borders) }),
+            svg("path", { class: "land", d: pathAsia(asia) }),
+            label("Taiwan", [122.4, 22.2], "start"),
+            label("Japan", [141.8, 36], "start"),
+            label("Korea", [127.6, 38.9], "middle"),
+            ...pins.map((p) => svg("line", { class: "lead", "data-park": p.id, x1: p.spot[0], y1: p.spot[1], x2: p.x, y2: p.y })),
+            ...pins.map((p) => svg("circle", { class: "spot", "data-park": p.id, cx: p.spot[0], cy: p.spot[1], r: small ? 2 : 3 })),
+            ...pins.map((p) => {
+              const size = p.r * 1.76; // the logos are round, so they can nearly fill the plate
+              const pin = svg(
+                "g",
+                { class: "pin", "data-park": p.id, transform: `translate(${p.x} ${p.y})` },
+                svg("circle", { r: p.r }),
+                svg("image", { href: `logos/${homeTeam(p.id).id}.png`, x: -size / 2, y: -size / 2, width: size, height: size })
+              );
+              if (p.n > 1) {
+                const [bx, by, br] = [p.r * 0.72, -p.r * 0.72, small ? 7 : 11];
+                const count = svg("text", { x: bx, y: by, dy: "0.35em" });
+                count.textContent = p.n;
+                pin.append(svg("circle", { class: "count", cx: bx, cy: by, r: br }), count);
+              }
+              pin.onclick = () => pickPark(p.id);
+              tip(pin, `${PARKS[p.id].name}, ${PARKS[p.id].city}: ${plural(p.n, "game")}`);
+              return pin;
+            })
+          );
+          markMap();
         }
-        filter();
+        let drawn = 0;
+        const fit = () => {
+          if (drawn === $("map").clientWidth) return;
+          drawn = $("map").clientWidth;
+          draw();
+        };
+        fit();
+        new ResizeObserver(fit).observe($("map").parentElement);
+      }
+      function markMap() {
+        const seen = new Set(GAMES.filter(fits).map((g) => g.park));
+        document.querySelectorAll("#map [data-park]").forEach((el) => {
+          el.classList.toggle("dim", !seen.has(Number(el.dataset.park)));
+          el.classList.toggle("on", Number(el.dataset.park) === park);
+        });
       }
 
       // ---- Totals and leaders ----
@@ -763,7 +940,7 @@ nav_order: 5
           b.classList.toggle("none", !n);
           b.setAttribute("aria-pressed", id === park);
         });
-        document.querySelectorAll("#map circle").forEach((c) => c.classList.toggle("dim", !visits(Number(c.dataset.park), games)));
+        markMap();
         const shown = inView();
         choose(!shown.length || shown.includes(current) ? current : shown.at(-1));
       }
@@ -773,8 +950,13 @@ nav_order: 5
       };
 
       filter();
-      // The list beside the map has the same parks and counts, so the page still works without it.
-      drawMap().catch((e) => {
+    </script>
+    <!-- Last, so a slow connection holds up only the map. -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <script>
+      // The list under the map has the same parks and counts, so the page still works without it.
+      startMap().catch((e) => {
         console.error(e);
         $("map").remove();
       });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write baseball/data.js from the games logged in the bleachers repo.
+"""Write baseball/data.js and baseball/logos/ from the games logged in the bleachers repo.
 
 Usage: python3 bin/export_baseball.py ~/github/bleachers
 
@@ -7,13 +7,16 @@ Line scores, local dates and pitching decisions come from MLB's public stats API
 Only what the page shows is copied, so seats, notes and photos never end up on the site.
 """
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
-seed = Path(sys.argv[1]).expanduser() / "Bleachers/Bleachers/seed_games.json"
+app = Path(sys.argv[1]).expanduser() / "Bleachers/Bleachers"
+seed = app / "seed_games.json"
+page = Path(__file__).resolve().parent.parent / "baseball"
 games = sorted(json.loads(seed.read_text())["games"], key=lambda g: g["date"])
 
 LEVELS = {1: "MLB", 11: "Triple-A", 12: "Double-A", 13: "High-A", 14: "Single-A", 16: "Rookie"}
@@ -40,6 +43,7 @@ for g in games:
         if total["runs"] != score:
             sys.exit(f"Game {g['gamePk']}: the log says {name} scored {score}, MLB says {total['runs']}")
         return {
+            "id": g[f"{which}TeamId"],
             "name": name,
             "abbr": team["abbreviation"],
             # null is a half inning that wasn't played
@@ -73,11 +77,15 @@ for g in games:
     })
 
 dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
-target = Path(__file__).resolve().parent.parent / "baseball/data.js"
+target = page / "data.js"
 target.write_text(
     "// Made by bin/export_baseball.py from the bleachers repo. Run it again to add games; don't edit by hand.\n"
     "// Park coordinates are [longitude, latitude].\n"
     "const PARKS = {\n" + "".join(f"  {k}: {dump(v)},\n" for k, v in parks.items()) + "};\n"
     "const GAMES = [\n" + "".join(f"  {dump(g)},\n" for g in out) + "];\n"
 )
+logos = page / "logos"
+logos.mkdir(exist_ok=True)
+for team in {g[side]["id"] for g in out for side in ("away", "home")}:
+    shutil.copyfile(app / f"Assets.xcassets/TeamLogos/team_{team}.imageset/team_{team}_3x.png", logos / f"{team}.png")
 print(f"{len(out)} games at {len(parks)} parks written to {target}")

@@ -1,7 +1,10 @@
 {% comment %} The logs' own version of header.liquid, with links from the same page list. Used by coffee/ and baseball/, which style it. {% endcomment %}
 <header class="site">
   <nav aria-label="Site">
-    <h1>{{ include.title }}</h1>
+    <h1>
+      {% if include.logo %}<img src="{{ include.logo }}" alt="">{% endif -%}
+      {{- include.title }}
+    </h1>
     <button type="button" id="menu" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><i></i><i></i><i></i></button>
     <ul id="menu-links">
       {% assign home = site.pages | where: 'permalink', '/' | first %}

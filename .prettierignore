@@ -4,6 +4,7 @@
 assets/css/main.scss
 assets/js/search-data.js
 assets/js/distillpub/template.v2.js
+baseball/asia.json
 baseball/data.js
 assets/js/search/*.js
 assets/plotly/demo.html
