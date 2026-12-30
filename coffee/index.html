@@ -170,6 +170,7 @@ nav_order: 4
       .world {
         min-width: 0;
         position: relative;
+        isolation: isolate; /* keeps the pins, which get their own z-index, under the header */
       }
       .tour {
         position: absolute;
@@ -1080,10 +1081,13 @@ nav_order: 4
       };
       if (!still) requestAnimationFrame(moveArt);
       new IntersectionObserver(([e]) => (artSeen = e.isIntersecting)).observe($("art"));
-      // pointerdown, because moving art is redrawn between press and release
-      $("art").addEventListener("pointerdown", (e) => {
-        const hit = e.target.closest("[data-family]");
-        if (hit) pick(hit.dataset.family);
+      // The art is redrawn between press and release, so remember what was pressed. A touch that turns into a scroll cancels it.
+      let pressed = null;
+      $("art").addEventListener("pointerdown", (e) => (pressed = e.target.closest("[data-family]")?.dataset.family));
+      document.addEventListener("pointercancel", () => (pressed = null));
+      document.addEventListener("pointerup", () => {
+        if (pressed) pick(pressed);
+        pressed = null;
       });
 
       function drawNotes(c) {
@@ -1145,10 +1149,23 @@ nav_order: 4
           $("remark").textContent = noBrews(c);
           return;
         }
-        const x = d3.scaleLinear([0, 240], [44, 470]);
-        const y = d3.scaleLinear([0, 300], [186, 12]);
+        // At least 4 minutes and 300 g, and more if any of this coffee's brews needs it.
+        const minutes = Math.max(4, Math.ceil(d3.max(c.brews, (b) => b.end) / 60));
+        const x = d3.scaleLinear([0, minutes * 60], [44, 470]);
+        const y = d3
+          .scaleLinear(
+            [
+              0,
+              Math.max(
+                300,
+                d3.max(c.brews, (b) => b.pours.at(-1)[1])
+              ),
+            ],
+            [186, 12]
+          )
+          .nice(4);
         const svg = d3.select("#chart").html("");
-        for (const g of [0, 100, 200, 300]) {
+        for (const g of y.ticks(4)) {
           svg.append("line").attr("class", "grid").attr("x1", 44).attr("x2", 470).attr("y1", y(g)).attr("y2", y(g));
           svg
             .append("text")
@@ -1158,7 +1175,7 @@ nav_order: 4
             .attr("text-anchor", "end")
             .text(g ? g : "0 g");
         }
-        for (const s of [0, 60, 120, 180, 240])
+        for (const s of d3.range(0, minutes + 1, Math.ceil(minutes / 6)).map((m) => m * 60))
           svg.append("text").attr("class", "axis").attr("x", x(s)).attr("y", 210).attr("text-anchor", "middle").text(clock(s));
         const line = (b) => {
           const pts = [[0, 0]];
