@@ -1,0 +1,94 @@
+{
+  "about": "Games MLB's stats API doesn't cover, merged into baseball/data.js by export_baseball.py. Same fields as the games there. Logos are files in baseball/logos/.",
+  "parks": {
+    "900001": {
+      "name": "Sapporo Dome",
+      "city": "Sapporo, Japan",
+      "at": [141.41, 43.015]
+    },
+    "900002": {
+      "name": "Koshien Stadium",
+      "city": "Nishinomiya, Japan",
+      "at": [135.362, 34.721]
+    }
+  },
+  "games": [
+    {
+      "source": "https://npb.jp/scores/2019/0630/f-h-11/box.html",
+      "date": "2019-06-30",
+      "park": 900001,
+      "parkName": "Sapporo Dome",
+      "level": "NPB",
+      "series": null,
+      "night": false,
+      "crowd": 30126,
+      "away": {
+        "logo": "hawks.svg",
+        "name": "Fukuoka SoftBank Hawks",
+        "abbr": "H",
+        "innings": [0, 2, 0, 0, 0, 0, 0, 2, 0],
+        "rhe": [4, 6, 1]
+      },
+      "home": {
+        "logo": "fighters.svg",
+        "name": "Hokkaido Nippon-Ham Fighters",
+        "abbr": "F",
+        "innings": [1, 0, 0, 2, 0, 0, 0, 0, 0],
+        "rhe": [3, 7, 0]
+      },
+      "win": "Junpei Takahashi",
+      "loss": "Bryan Rodríguez",
+      "save": "Hiroshi Kaino",
+      "homers": [],
+      "strikeouts": [
+        ["Yuki Matsumoto", 5],
+        ["Arata Shiino", 3],
+        ["Shinya Kayama", 1],
+        ["Junpei Takahashi", 1],
+        ["Livan Moinelo", 2],
+        ["Hiroshi Urano", 3],
+        ["Chihiro Kaneko", 3],
+        ["Naoki Miyanishi", 2],
+        ["Naoya Ishikawa", 1]
+      ]
+    },
+    {
+      "source": "https://npb.jp/scores/2023/0713/t-db-14/box.html",
+      "date": "2023-07-13",
+      "park": 900002,
+      "parkName": "Koshien Stadium",
+      "level": "NPB",
+      "series": null,
+      "night": true,
+      "crowd": 42552,
+      "away": {
+        "logo": "baystars.svg",
+        "name": "Yokohama DeNA BayStars",
+        "abbr": "DB",
+        "innings": [0, 0, 0, 0, 2, 1, 0, 1, 0],
+        "rhe": [4, 11, 1]
+      },
+      "home": {
+        "logo": "tigers.svg",
+        "name": "Hanshin Tigers",
+        "abbr": "T",
+        "innings": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "rhe": [0, 9, 0]
+      },
+      "win": "Kenta Ishida",
+      "loss": "Shoki Murakami",
+      "save": null,
+      "homers": [["Shugo Maki", 1]],
+      "strikeouts": [
+        ["Kenta Ishida", 5],
+        ["Kohei Morihara", 3],
+        ["J.B. Wendelken", 3],
+        ["Hiromu Ise", 1],
+        ["Yasuaki Yamasaki", 1],
+        ["Shoki Murakami", 6],
+        ["Daichi Ishii", 1],
+        ["Masumi Hamachi", 2]
+      ]
+    }
+  ]
+}

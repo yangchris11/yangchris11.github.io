@@ -4,6 +4,7 @@
 Usage: python3 bin/export_baseball.py ~/github/bleachers
 
 Line scores, local dates and pitching decisions come from MLB's public stats API.
+Games from other leagues are in bin/baseball_other_games.json, written by hand.
 Only what the page shows is copied, so seats, notes and photos never end up on the site.
 """
 import json
@@ -43,7 +44,7 @@ for g in games:
         if total["runs"] != score:
             sys.exit(f"Game {g['gamePk']}: the log says {name} scored {score}, MLB says {total['runs']}")
         return {
-            "id": g[f"{which}TeamId"],
+            "logo": f"{g[f'{which}TeamId']}.png",
             "name": name,
             "abbr": team["abbreviation"],
             # null is a half inning that wasn't played
@@ -76,16 +77,20 @@ for g in games:
         "strikeouts": count("strikeoutsAsPitcher"),
     })
 
+other = json.loads((Path(__file__).resolve().parent / "baseball_other_games.json").read_text())
+parks.update(other["parks"])
+out = sorted(out + [{k: v for k, v in g.items() if k != "source"} for g in other["games"]], key=lambda g: g["date"])
+
 dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
 target = page / "data.js"
 target.write_text(
-    "// Made by bin/export_baseball.py from the bleachers repo. Run it again to add games; don't edit by hand.\n"
+    "// Made by bin/export_baseball.py from the bleachers repo and bin/baseball_other_games.json. Run it again to add games; don't edit by hand.\n"
     "// Park coordinates are [longitude, latitude].\n"
     "const PARKS = {\n" + "".join(f"  {k}: {dump(v)},\n" for k, v in parks.items()) + "};\n"
     "const GAMES = [\n" + "".join(f"  {dump(g)},\n" for g in out) + "];\n"
 )
 logos = page / "logos"
 logos.mkdir(exist_ok=True)
-for team in {g[side]["id"] for g in out for side in ("away", "home")}:
+for team in {g[f"{side}TeamId"] for g in games for side in ("away", "home")}:
     shutil.copyfile(app / f"Assets.xcassets/TeamLogos/team_{team}.imageset/team_{team}_3x.png", logos / f"{team}.png")
 print(f"{len(out)} games at {len(parks)} parks written to {target}")
