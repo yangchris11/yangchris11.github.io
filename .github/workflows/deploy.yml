@@ -84,6 +84,8 @@ jobs:
           bundler-cache: true
       - name: Install and Build 🔧
         run: |
+          # Ubuntu 24.04 runners don't include ImageMagick, which makes the resized .webp images
+          sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade jupyter
           export JEKYLL_ENV=production
           bundle exec jekyll build
