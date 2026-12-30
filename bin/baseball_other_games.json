@@ -10,6 +10,11 @@
       "name": "Koshien Stadium",
       "city": "Nishinomiya, Japan",
       "at": [135.362, 34.721]
+    },
+    "900003": {
+      "name": "Jamsil Baseball Stadium",
+      "city": "Seoul, Korea",
+      "at": [127.072, 37.512]
     }
   },
   "games": [
@@ -88,6 +93,44 @@
         ["Shoki Murakami", 6],
         ["Daichi Ishii", 1],
         ["Masumi Hamachi", 2]
+      ]
+    },
+    {
+      "source": "https://www.xportsnews.com/article/1848580 and https://osen.co.kr/article/G1112318653; crowd, LG's hits and Lee In-bok's strikeouts from namu.wiki. Strikeouts by Lotte's 7th and 8th inning relievers are missing.",
+      "date": "2024-04-17",
+      "park": 900003,
+      "parkName": "Jamsil Baseball Stadium",
+      "level": "KBO",
+      "series": null,
+      "night": true,
+      "crowd": 16509,
+      "away": {
+        "logo": "lotte.svg",
+        "name": "Lotte Giants",
+        "abbr": "LOT",
+        "innings": [0, 2, 0, 0, 1, 0, 0, 0, 2],
+        "rhe": [5, 14, 1]
+      },
+      "home": {
+        "logo": "lg.svg",
+        "name": "LG Twins",
+        "abbr": "LG",
+        "innings": [0, 2, 1, 0, 0, 2, 0, 0, 1],
+        "rhe": [6, 11, 0]
+      },
+      "win": "Yoo Young-chan",
+      "loss": "Kim Won-jung",
+      "save": null,
+      "homers": [
+        ["Park Seung-wook", 1],
+        ["Jeon Jun-woo", 1],
+        ["Moon Bo-gyeong", 1]
+      ],
+      "strikeouts": [
+        ["Im Chan-kyu", 7],
+        ["Choi Dong-hwan", 1],
+        ["Yoo Young-chan", 2],
+        ["Lee In-bok", 2]
       ]
     }
   ]
