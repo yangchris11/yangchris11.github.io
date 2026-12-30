@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg transform='rotate(32 150 150)'%3E%3Cellipse cx='150' cy='150' rx='100' ry='145' fill='%23a9683f'/%3E%3Cpath d='M150,5C112,80 118,118 150,150S188,220 150,295' fill='none' stroke='%23241711' stroke-width='24'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Coffee log</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Lora:wght@500;600&family=Be+Vietnam+Pro:wght@300;600&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bean: #241711;
+        --land: #4a3023;
+        --paper: #180e0a;
+        --ink: #fdf3ec;
+        --soft: #d0bba9;
+        --cherry: #ff9674;
+        --sea: #3b2419;
+        --belt: #cda27a;
+        --glow: #ff6f61;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 1rem/1.65 "Zen Kaku Gothic New", "Be Vietnam Pro", system-ui, sans-serif;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--cherry);
+        outline-offset: 2px;
+      }
+      h1,
+      h2,
+      .bag b {
+        font-family: "Shippori Mincho B1", Lora, "Hiragino Mincho ProN", Georgia, serif;
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+      h3 {
+        font: 500 1.45rem/1.3 "Shippori Mincho B1", Lora, "Hiragino Mincho ProN", Georgia, serif;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .map-band {
+        background: var(--bean);
+        padding: 20px 0 0;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 24px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      .top {
+        align-items: center;
+      }
+      #card {
+        transition: opacity var(--fade, 0.6s) ease-in-out;
+      }
+      #card.out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .world {
+        min-width: 0;
+        position: relative;
+      }
+      .tour {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 14px;
+        border-radius: 8px;
+        background: var(--land);
+        font-weight: 500;
+      }
+      .tour i {
+        width: 11px;
+        height: 12px;
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      .tour.playing i {
+        clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+      }
+      .hero {
+        padding: 20px 0;
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+      }
+      #globe {
+        height: 600px;
+        min-width: 0;
+      }
+      #globe canvas {
+        touch-action: pan-y !important;
+      }
+      .globe-error {
+        padding: 120px 20px;
+        color: var(--soft);
+      }
+      .pin button {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        margin: -12px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: auto;
+      }
+      .pin i {
+        width: 10px;
+        height: 10px;
+        background: #fff;
+        border: 2px solid #2f1a24;
+        box-sizing: content-box;
+      }
+      .pin.origin i {
+        border-radius: 50%;
+      }
+      .pin.on i {
+        background: var(--glow);
+        width: 13px;
+        height: 13px;
+      }
+      .pin.dim {
+        opacity: 0.25 !important;
+      }
+      .pin span {
+        position: absolute;
+        left: 20px;
+        bottom: 14px;
+        display: none;
+        padding: 1px 7px;
+        border-radius: 4px;
+        background: var(--sea);
+        color: #fff;
+        font: 500 14px "Zen Kaku Gothic New", sans-serif;
+        white-space: nowrap;
+      }
+      .pin.below span {
+        bottom: auto;
+        top: 14px;
+      }
+      .pin.on span,
+      .pin button:hover span {
+        display: block;
+      }
+      .follow {
+        margin-top: 20px;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: var(--cherry);
+        color: var(--paper);
+        font-weight: 700;
+      }
+      .key {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 22px;
+        margin: 0;
+        padding: 0;
+        font-size: 0.92rem;
+        color: var(--soft);
+      }
+      .key i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 10px;
+        background: currentColor;
+      }
+      .key i.dot {
+        border-radius: 50%;
+      }
+      .key i.belt {
+        background: var(--belt);
+      }
+
+      .bags {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--land) transparent;
+        padding: 16px 4px 0;
+      }
+      .bag {
+        flex: 1 0 auto;
+        min-width: 138px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        padding: 12px 10px 14px;
+        border-radius: 10px 10px 0 0;
+        transition: opacity 0.25s;
+      }
+      .bag svg {
+        display: block;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 12px;
+        overflow: visible;
+        filter: saturate(0.3);
+        opacity: 0.6;
+        transition: filter 0.3s, opacity 0.3s;
+      }
+      /* Only the coffee you are on, or pointing at, shows its full colors. */
+      .bag:is(:hover, :focus-visible, [aria-pressed="true"]) svg {
+        filter: none;
+        opacity: 1;
+      }
+      .bag b {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .bag span {
+        font-size: 0.88rem;
+        color: var(--soft);
+      }
+      .flag {
+        width: 1.3em;
+        height: 0.975em;
+        margin-right: 0.5em;
+        border-radius: 2px;
+        vertical-align: -0.1em;
+      }
+      .bag .by {
+        position: absolute;
+        top: 14px;
+        right: 10px;
+        white-space: nowrap;
+        font-size: 0.74rem;
+        line-height: 1.3;
+        text-align: right;
+        color: var(--ink);
+        opacity: 0.55;
+      }
+      .bag:hover {
+        background: var(--land);
+      }
+      .bag[aria-pressed="true"] {
+        background: var(--paper);
+      }
+      .bag[aria-pressed="true"] b {
+        color: var(--cherry);
+      }
+      .bag.dim {
+        opacity: 0.4;
+      }
+
+      .detail {
+        padding-top: 32px;
+        padding-bottom: 56px;
+      }
+      h2 {
+        font-size: clamp(3rem, 6.6vw, 5rem);
+        letter-spacing: -0.03em;
+      }
+      .place {
+        margin-top: 8px;
+        font-size: 1.15rem;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: minmax(6.6rem, max-content) minmax(0, 1fr);
+        gap: 10px 28px;
+        margin: 26px 0 0;
+        line-height: 1.45;
+      }
+      .facts dt {
+        font-weight: 700;
+      }
+      .facts a {
+        color: inherit;
+        text-decoration: underline dotted;
+        text-underline-offset: 4px;
+      }
+      .facts a:hover {
+        color: var(--cherry);
+      }
+      .facts dd {
+        margin: 0;
+      }
+      .facts dd > * {
+        display: inline-block;
+      }
+      .facts dd > *::first-letter {
+        text-transform: uppercase;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 56px;
+      }
+      @media (max-width: 760px) {
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+          padding-top: 20px;
+          row-gap: 20px;
+        }
+        #globe {
+          height: 380px;
+        }
+      }
+      .cols section {
+        min-width: 0;
+      }
+      .cols svg {
+        display: block;
+        width: 100%;
+        overflow: visible;
+      }
+      .cup-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px 32px;
+        margin: 20px 0;
+      }
+      .cup {
+        position: relative;
+        width: min(270px, 70vw);
+        aspect-ratio: 1;
+        flex: none;
+        margin-right: 34px;
+        border-radius: 50%;
+        background: #fff;
+        padding: 13px;
+        box-shadow: inset 0 0 0 1px #0002;
+      }
+      .cup::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: -36px;
+        top: 38%;
+        width: 60px;
+        height: 24%;
+        border: 14px solid #fff;
+        border-radius: 0 26px 26px 0;
+      }
+      .cup canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #3a1f17;
+        cursor: grab;
+        touch-action: pan-y;
+      }
+      .cup-row {
+        position: relative;
+        z-index: 0;
+      }
+      .cup-row #art {
+        width: min(300px, 78vw);
+        flex: none;
+      }
+      #art [data-family] {
+        cursor: pointer;
+      }
+      .cup-row [hidden] {
+        display: none;
+      }
+      .notes {
+        flex: 1 1 170px;
+        display: grid;
+        gap: 4px;
+      }
+      .notes button {
+        display: block;
+        text-align: left;
+        padding: 6px 10px;
+        border-radius: 6px;
+      }
+      .notes button:hover {
+        background: var(--bean);
+      }
+      .notes button[aria-pressed="true"] {
+        background: var(--bean);
+        font-weight: 700;
+      }
+      .notes i {
+        display: block;
+        height: 7px;
+        margin-top: 3px;
+        border-radius: 4px;
+      }
+      .answer {
+        min-height: 3em;
+        max-width: 46ch;
+      }
+      .link {
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .brews {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .brews button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        background: var(--bean);
+      }
+      .brews [aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .axis {
+        font-size: 14px;
+        fill: var(--soft);
+      }
+      .grid {
+        stroke: var(--land);
+      }
+      .pour {
+        fill: none;
+        stroke: var(--land);
+        stroke-width: 3;
+        stroke-linejoin: round;
+      }
+      .pour.on {
+        stroke: var(--cherry);
+        stroke-width: 4;
+      }
+      .recipe {
+        margin-top: 14px;
+        font-weight: 500;
+      }
+      .remark {
+        margin-top: 6px;
+        max-width: 52ch;
+      }
+      .heights {
+        margin-top: 48px;
+      }
+      .heights p {
+        margin-top: 6px;
+        max-width: 62ch;
+        color: var(--soft);
+      }
+      #heights {
+        margin-top: 16px;
+        overflow-x: auto;
+      }
+      #heights svg {
+        display: block;
+      }
+      .hill {
+        cursor: pointer;
+        transition: opacity 0.25s;
+      }
+      .hill.dim {
+        opacity: 0.35;
+      }
+      .hill .rock {
+        fill: #80583f;
+        stroke: var(--paper);
+        stroke-width: 2;
+        transition: fill 0.25s;
+      }
+      .hill .reach {
+        fill: none;
+        stroke: #a98168;
+        stroke-width: 2;
+        stroke-dasharray: 2 5;
+        stroke-linecap: round;
+      }
+      .hill:hover .rock {
+        fill: #9a6d50;
+      }
+      .hill.on .rock {
+        fill: var(--cherry);
+      }
+      .hill.on .reach {
+        stroke: var(--cherry);
+      }
+      .hill text {
+        fill: var(--ink);
+        font-size: 15px;
+        text-anchor: middle;
+        paint-order: stroke;
+        stroke: var(--paper);
+        stroke-width: 6px;
+      }
+      .hill .meters {
+        fill: var(--soft);
+        font-size: 14px;
+      }
+      .hill.on text:not(.meters) {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="map-band">
+      <div class="wrap">
+        <header class="top">
+          <h1>Coffee log</h1>
+        </header>
+        <div class="hero">
+          <div id="card">
+            <h2 id="name"></h2>
+            <p class="place" id="roasted-by"></p>
+            <dl class="facts" id="facts"></dl>
+            <button type="button" class="follow" id="follow"></button>
+          </div>
+          <div class="world">
+            <button type="button" class="tour" id="tour"><i></i><span>Play tour</span></button>
+            <div id="globe" role="group" aria-label="Globe linking where each coffee was grown to where it was roasted"></div>
+            <ul class="key">
+              <li><i class="dot"></i>Grown here</li>
+              <li><i></i>Roasted here</li>
+              <li><i class="belt"></i>The coffee belt, where nearly all coffee grows</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bags" id="bags" role="group" aria-label="Coffees"></div>
+      </div>
+    </div>
+
+    <main class="wrap detail">
+      <div class="cols">
+        <section>
+          <h3 id="taste-title"></h3>
+          <div class="cup-row">
+            <svg id="art" viewBox="0 0 300 300" aria-hidden="true"></svg>
+            <div class="cup" id="cup-art"><canvas id="cup" width="540" height="540" aria-hidden="true"></canvas></div>
+            <div class="notes" id="notes" role="group" aria-label="Tasting notes"></div>
+          </div>
+          <p class="answer" id="answer" aria-live="polite"></p>
+        </section>
+        <section>
+          <h3>How I brewed it</h3>
+          <div class="brews" id="brews" role="group" aria-label="Brews"></div>
+          <svg id="chart" viewBox="0 0 480 220" role="img" aria-label="Water poured over time"></svg>
+          <p class="recipe" id="recipe"></p>
+          <p class="remark" id="remark"></p>
+        </section>
+      </div>
+      <section class="heights">
+        <h3>How high it grew</h3>
+        <p id="heights-note"></p>
+        <div id="heights" role="group" aria-label="Altitude of each coffee, in meters above sea level"></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <script src="data.js"></script>
+    <script src="art.js"></script>
+    <script>
+      let current = 0;
+      let brew = 0;
+      let family = null;
+      const $ = (id) => document.getElementById(id);
+      const has = (c, f) => c.notes.some((n) => n[1] === f);
+      const faded = (c) => family && !has(c, family);
+      const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1));
+      const clock = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+
+      function choose(i, animate = true) {
+        current = i;
+        brew = Math.max(0, COFFEES[i].brews.length - 1);
+        arrived = false;
+        render(animate);
+        const tab = $("bags").children[i];
+        $("bags").scrollTo({ left: tab.offsetLeft - $("bags").offsetLeft - 20, behavior: still ? "auto" : "smooth" });
+      }
+      function pick(f) {
+        family = family === f ? null : f;
+        render(null);
+      }
+
+      // ---- Globe ----
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Globe colors. sea, belt and glow match the CSS variables of the same name.
+      const T = { sea: "#3b2419", seaBelt: "#4b3022", ground: "#80583f", belt: "#cda27a", farm: "#ffe0a0", glow: "#ff6f61", air: "#ff9674" };
+      let globe = null;
+      const pins = [
+        ...COFFEES.map((c, i) => ({ kind: "origin", i, lng: c.at[0], lat: c.at[1], text: c.country, title: `${c.name}, ${c.country}` })),
+        ...Object.entries(ROASTERS).map(([id, r]) => ({ kind: "roaster", id, lng: r.at[0], lat: r.at[1], text: r.city, title: `Roasted in ${r.city}` })),
+      ];
+      // far (the distance, in radians) keeps the dashes the same size and speed on every route.
+      const routes = COFFEES.map((c, i) => ({ i, from: c.at, to: ROASTERS[c.roaster].at, far: d3.geoDistance(c.at, ROASTERS[c.roaster].at) }));
+
+      function markPin(d) {
+        if (!d.el) return;
+        const c = COFFEES[current];
+        const mine = d.kind === "origin" ? d.i === current : d.id === c.roaster;
+        const match = d.kind === "origin" ? !faded(COFFEES[d.i]) : COFFEES.some((k) => k.roaster === d.id && !faded(k));
+        d.el.classList.toggle("on", mine);
+        // The label of whichever is farther south goes below its pin, so the two never collide.
+        const farmNorth = c.at[1] > ROASTERS[c.roaster].at[1];
+        d.el.classList.toggle("below", (d.kind === "origin") !== farmNorth);
+        d.el.classList.toggle("dim", !match && !mine);
+      }
+
+      // Face the farm, or the roaster once you've followed the route there.
+      let arrived = false;
+      let cardTimer = 0; // set while the card is fading out
+      const isNear = (c) => d3.geoDistance(c.at, ROASTERS[c.roaster].at) < 0.2;
+      function look(ms) {
+        const c = COFFEES[current];
+        const r = ROASTERS[c.roaster];
+        const [lng, lat] = d3.geoInterpolate(c.at, r.at)(arrived ? 0.85 : 0.2);
+        const near = isNear(c);
+        // Back away on narrow screens so the whole globe stays in frame.
+        const fit = Math.max(1, ($("globe").clientHeight / $("globe").clientWidth) * 1.1);
+        if (globe) globe.pointOfView({ lng, lat: lat * 0.85, altitude: (near ? 2.6 : 2.85) * fit - 1 }, still ? 0 : ms);
+        if (!cardTimer) drawFollow();
+      }
+      function drawFollow() {
+        const c = COFFEES[current];
+        $("follow").hidden = isNear(c);
+        $("follow").textContent = arrived ? `Back to ${c.country}` : `Follow it to ${ROASTERS[c.roaster].city}`;
+      }
+      $("follow").onclick = () => {
+        arrived = !arrived;
+        look(2600);
+      };
+
+      function makePin(d) {
+        const el = document.createElement("div");
+        el.className = `pin ${d.kind}`;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", d.title);
+        const label = document.createElement("span");
+        label.textContent = d.text;
+        b.append(document.createElement("i"), label);
+        // A roaster pin opens the next coffee from that roaster.
+        b.onclick = () => {
+          if (d.kind === "origin") return choose(d.i);
+          const mine = COFFEES.map((c, i) => i).filter((i) => COFFEES[i].roaster === d.id);
+          choose(mine[(mine.indexOf(current) + 1) % mine.length]);
+        };
+        el.append(b);
+        d.el = el;
+        markPin(d);
+        return el;
+      }
+
+      // Paint the whole world, with borders and the coffee belt, onto one image for the globe.
+      function paintWorld(countries) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 4096;
+        canvas.height = 2048;
+        const ctx = canvas.getContext("2d");
+        const path = d3.geoPath(d3.geoEquirectangular().translate([2048, 1024]).scale(4096 / (2 * Math.PI)), ctx);
+        const y = (lat) => 1024 - (lat / 180) * 2048;
+        ctx.fillStyle = T.sea;
+        ctx.fillRect(0, 0, 4096, 2048);
+        ctx.fillStyle = T.seaBelt;
+        ctx.fillRect(0, y(25), 4096, y(-25) - y(25));
+        const world = () => {
+          ctx.beginPath();
+          path(countries);
+        };
+        world();
+        ctx.fillStyle = T.ground;
+        ctx.fill();
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, y(25), 4096, y(-25) - y(25));
+        ctx.clip();
+        world();
+        ctx.fillStyle = T.belt;
+        ctx.fill();
+        ctx.restore();
+        world();
+        ctx.strokeStyle = T.sea;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        return canvas.toDataURL("image/png");
+      }
+
+      function startGlobe(countries) {
+        const box = $("globe");
+        globe = new Globe(box, { animateIn: false })
+          .backgroundColor("rgba(0,0,0,0)")
+          .globeImageUrl(paintWorld(countries))
+          .atmosphereColor(T.air)
+          .atmosphereAltitude(0.13)
+          .width(box.clientWidth)
+          .height(box.clientHeight)
+          .polygonsData(countries.features.filter((f) => COFFEES.some((c) => atlasName(c) === f.properties.name)))
+          .polygonSideColor(() => "rgba(0,0,0,0)")
+          .polygonStrokeColor(() => T.sea)
+          .polygonsTransitionDuration(still ? 0 : 400)
+          .arcsData(routes)
+          .arcStartLng((r) => r.from[0])
+          .arcStartLat((r) => r.from[1])
+          .arcEndLng((r) => r.to[0])
+          .arcEndLat((r) => r.to[1])
+          .arcAltitudeAutoScale(0.38)
+          .arcsTransitionDuration(0)
+          .htmlElementsData(pins)
+          .htmlAltitude(0.012)
+          .htmlTransitionDuration(0)
+          .htmlElement(makePin)
+          .htmlElementVisibilityModifier((el, visible) => {
+            el.style.visibility = visible ? "visible" : "hidden";
+          });
+        globe.controls().enableZoom = false; // leave the wheel for scrolling the page
+        new ResizeObserver(() => {
+          globe.width(box.clientWidth).height(box.clientHeight);
+          look(0);
+        }).observe(box);
+        drawMap(false);
+        if (!still && !touched) playTour(true);
+      }
+
+      // ---- Tour: turn the globe and visit each coffee, first its farm, then its roaster ----
+      let touring = false;
+      let touched = false;
+      let tourTimer;
+      let worldSeen = true;
+      new IntersectionObserver(([e]) => (worldSeen = e.isIntersecting), { threshold: 0.3 }).observe($("globe"));
+      function playTour(on) {
+        touring = on;
+        $("tour").classList.toggle("playing", on);
+        $("tour").querySelector("span").textContent = on ? "Pause tour" : "Play tour";
+        clearTimeout(tourTimer);
+        if (on) tourTimer = setTimeout(nextStop, 5000);
+        if (!globe) return;
+        globe.controls().autoRotate = on && !still;
+        globe.controls().autoRotateSpeed = 0.5;
+      }
+      function nextStop() {
+        let wait = 1000;
+        // Hold still while the globe is out of sight, so nothing changes under someone reading further down.
+        if (globe && worldSeen && !document.hidden) {
+          if (!arrived && !isNear(COFFEES[current])) {
+            arrived = true;
+            look(3600);
+            wait = 7000;
+          } else {
+            // With a flavor picked, visit only the coffees that have it.
+            const stops = COFFEES.map((c, i) => i).filter((i) => !faded(COFFEES[i]));
+            choose(stops.find((i) => i > current) ?? stops[0], 3600);
+            wait = 8500;
+          }
+        }
+        tourTimer = setTimeout(nextStop, wait);
+      }
+      $("tour").onclick = () => {
+        touched = true;
+        playTour(!touring);
+      };
+      // Using anything else on the page hands control back to the visitor.
+      for (const type of ["pointerdown", "keydown", "focusin"])
+        document.addEventListener(type, (e) => {
+          if (type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+          if (e.target.closest?.("#tour") || !e.target.closest?.("button, a, .hill, #art, #globe")) return;
+          touched = true;
+          if (touring) playTour(false);
+        });
+
+      function drawMap(animate) {
+        if (!globe) return look(0);
+        const c = COFFEES[current];
+        const on = (r) => r.i === current;
+        const here = (f) => atlasName(c) === f.properties.name;
+        const allFaded = (f) => COFFEES.filter((k) => atlasName(k) === f.properties.name).every(faded);
+        globe
+          .polygonCapColor((f) => (here(f) ? T.glow : allFaded(f) ? T.ground : T.farm))
+          .polygonAltitude((f) => (here(f) ? 0.012 : 0.006))
+          .arcColor((r) => (on(r) ? T.glow : faded(COFFEES[r.i]) ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.6)"))
+          .arcStroke((r) => (on(r) ? 0.75 : 0.25))
+          .arcDashLength((r) => (on(r) && !still ? 0.02 / r.far : 1))
+          .arcDashGap((r) => (on(r) && !still ? 0.013 / r.far : 0))
+          .arcDashAnimateTime((r) => (on(r) && !still ? 28000 * r.far : 0));
+        pins.forEach(markPin);
+        if (animate !== null) look(animate === true ? 1400 : animate || 0);
+      }
+
+      function drawBags() {
+        d3.select("#bags")
+          .selectAll("button")
+          .data(COFFEES)
+          .join((enter) => {
+            const b = enter.append("button").attr("class", "bag").attr("type", "button");
+            b.append("svg").attr("viewBox", "0 0 300 300").attr("aria-hidden", "true").html((c) => drawPrint(c, null, 0, 9, 8));
+            b.append("b").text((c) => c.name);
+            b.append("span").text((c) => c.country);
+            // Just "Onyx", not "Onyx Coffee Lab": the card above has the full name.
+            b.append("span").attr("class", "by").text((c) => ROASTERS[c.roaster].name.replace(/ coffee.*/i, ""));
+            return b;
+          })
+          .classed("dim", faded)
+          .attr("aria-pressed", (c, i) => i === current)
+          .on("click", (e, c) => choose(COFFEES.indexOf(c)));
+      }
+
+      // ---- Cup: a small shader that swirls the flavor colors together ----
+      const cup = (() => {
+        const canvas = $("cup");
+        const gl = canvas.getContext("webgl");
+        if (!gl) return { set() {} };
+        const shader = (type, src) => {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(sh));
+          return sh;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 p; varying vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0., 1.); }"));
+        gl.attachShader(
+          prog,
+          shader(
+            gl.FRAGMENT_SHADER,
+            `precision highp float;
+            varying vec2 uv; uniform float t, spin; uniform vec3 col[5]; uniform float w[5];
+            float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+            float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+              return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+            float fbm(vec2 p){ float a = .5, s = 0.; for(int i=0;i<4;i++){ s += a*noise(p); p = p*2.03 + 7.1; a *= .5; } return s; }
+            void main(){
+              float r = length(uv);
+              float a = spin * (1.15 - r) + (1. - r) * 1.6;
+              vec2 p = mat2(cos(a), -sin(a), sin(a), cos(a)) * uv * 1.5;
+              vec2 q = vec2(fbm(p + t*.12), fbm(p + 5.2 - t*.1));
+              p += 1.9 * (q - .5);
+              vec3 c = vec3(0.); float sum = 0.;
+              for(int i=0;i<5;i++){
+                float v = w[i] <= 0.001 ? 0. : w[i] * exp(11. * fbm(p*1.25 + float(i)*13.7));
+                c += v * col[i]; sum += v;
+              }
+              c /= max(sum, .0001);
+              float vein = fbm(p*3.2 + q*2.);
+              c = mix(c, vec3(.17,.08,.06), smoothstep(.56,.86,vein)*.6);
+              c += .10 * smoothstep(.42,.2,vein);
+              c *= mix(1., .6, smoothstep(.8, 1., r));
+              gl_FragColor = vec4(c, 1.);
+            }`,
+          ),
+        );
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const at = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(at);
+        gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+        const u = (n) => gl.getUniformLocation(prog, n);
+        const U = { t: u("t"), spin: u("spin"), col: u("col"), w: u("w") };
+
+        const goal = { col: new Float32Array(15), w: new Float32Array(5) };
+        const now = { col: new Float32Array(15), w: new Float32Array(5) };
+        let spin = 0;
+        let speed = 0;
+        let last = null;
+        let visible = true;
+        let fresh = true;
+        const draw = (ms) => {
+          const ease = still ? 1 : 0.06;
+          for (const k of ["col", "w"]) for (let i = 0; i < now[k].length; i++) now[k][i] += (goal[k][i] - now[k][i]) * ease;
+          speed *= 0.97;
+          spin += speed;
+          gl.uniform1f(U.t, still ? 0 : ms / 1000);
+          gl.uniform1f(U.spin, spin);
+          gl.uniform3fv(U.col, now.col);
+          gl.uniform1fv(U.w, now.w);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        const loop = (ms) => {
+          if (visible) draw(ms);
+          requestAnimationFrame(loop);
+        };
+        if (!still) requestAnimationFrame(loop);
+        new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+        // Stir it: moving the pointer around the middle spins the coffee.
+        canvas.addEventListener("pointermove", (e) => {
+          const b = canvas.getBoundingClientRect();
+          const a = Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2);
+          if (last !== null && !still) {
+            const d = Math.atan2(Math.sin(a - last), Math.cos(a - last));
+            speed = Math.max(-0.12, Math.min(0.12, speed + d * 0.06));
+          }
+          last = a;
+        });
+        canvas.addEventListener("pointerleave", () => (last = null));
+        return {
+          set(notes) {
+            const picked = notes.some((n) => n[1] === family);
+            for (let i = 0; i < 5; i++) {
+              const n = notes[i];
+              goal.w[i] = !n ? 0 : picked ? (n[1] === family ? 5 : 0.02) : n[2];
+              if (n) {
+                const c = d3.rgb(noteColor(n));
+                goal.col.set([c.r / 255, c.g / 255, c.b / 255], i * 3);
+              }
+            }
+            if (fresh) {
+              now.col.set(goal.col);
+              now.w.set(goal.w);
+              fresh = false;
+            }
+            if (still) draw(0);
+          },
+        };
+      })();
+
+      // ---- Flavor art. Any name from ARTS in art.js works here: Ingredients, Glass, Fingerprint or Cup. ----
+      const art = "Fingerprint";
+      let artSeen = true;
+      const paintArt = (ms) => ($("art").innerHTML = ARTS[art](COFFEES[current], family, still ? 0 : ms / 1000));
+      function drawArt() {
+        $("art").toggleAttribute("hidden", !ARTS[art]);
+        $("cup-art").hidden = Boolean(ARTS[art]);
+        if (ARTS[art]) paintArt(performance.now());
+      }
+      const moveArt = (ms) => {
+        if (artSeen && (art === "Glass" || art === "Fingerprint")) paintArt(ms);
+        requestAnimationFrame(moveArt);
+      };
+      if (!still) requestAnimationFrame(moveArt);
+      new IntersectionObserver(([e]) => (artSeen = e.isIntersecting)).observe($("art"));
+      // pointerdown, because moving art is redrawn between press and release
+      $("art").addEventListener("pointerdown", (e) => {
+        const hit = e.target.closest("[data-family]");
+        if (hit) pick(hit.dataset.family);
+      });
+
+      function drawNotes(c) {
+        cup.set(c.notes);
+        drawArt();
+        const rows = d3
+          .select("#notes")
+          .selectAll("button")
+          .data(c.notes, (n) => c.name + n[0])
+          .join((enter) => {
+            const b = enter.append("button").attr("type", "button");
+            b.append("span").text((n) => n[0]);
+            b.append("i");
+            return b;
+          })
+          .attr("aria-pressed", (n) => n[1] === family)
+          .attr("aria-label", (n) => `${n[0]}, ${n[1]}` + (c.fromBag ? "" : `, strength ${n[2]} of 5`))
+          .on("click", (e, n) => pick(n[1]));
+        rows
+          .select("i")
+          .style("width", (n) => n[2] * 20 + "%")
+          .style("background", noteColor);
+
+        const answer = $("answer");
+        answer.textContent = "";
+        if (!family) {
+          answer.textContent = "Pick a flavor to see where else in the world it turns up.";
+          return;
+        }
+        const hits = COFFEES.filter((k) => has(k, family));
+        const name = family[0].toUpperCase() + family.slice(1);
+        answer.append(`${name} flavors turn up in ${hits.length} of ${COFFEES.length} coffees, from ${list([...new Set(hits.map((k) => k.country))])}. `);
+        const clear = document.createElement("button");
+        clear.type = "button";
+        clear.className = "link";
+        clear.textContent = "Show all coffees";
+        clear.onclick = () => pick(family);
+        answer.append(clear);
+      }
+
+      function drawBrews(c) {
+        d3.select("#brews")
+          .selectAll("button")
+          .data(c.brews)
+          .join("button")
+          .attr("type", "button")
+          .attr("aria-pressed", (b, i) => i === brew)
+          .text((b, i) => `Brew ${i + 1}, ${b.score}/5`)
+          .on("click", (e, b) => {
+            brew = c.brews.indexOf(b);
+            drawBrews(c);
+          });
+
+        $("chart").style.display = c.brews.length ? "" : "none";
+        if (!c.brews.length) {
+          $("recipe").textContent = "";
+          $("remark").textContent = noBrews(c);
+          return;
+        }
+        const x = d3.scaleLinear([0, 240], [44, 470]);
+        const y = d3.scaleLinear([0, 300], [186, 12]);
+        const svg = d3.select("#chart").html("");
+        for (const g of [0, 100, 200, 300]) {
+          svg.append("line").attr("class", "grid").attr("x1", 44).attr("x2", 470).attr("y1", y(g)).attr("y2", y(g));
+          svg.append("text").attr("class", "axis").attr("x", 36).attr("y", y(g) + 5).attr("text-anchor", "end").text(g ? g : "0 g");
+        }
+        for (const s of [0, 60, 120, 180, 240])
+          svg.append("text").attr("class", "axis").attr("x", x(s)).attr("y", 210).attr("text-anchor", "middle").text(clock(s));
+        const line = (b) => {
+          const pts = [[0, 0]];
+          let total = 0;
+          for (const [t, grams] of b.pours) {
+            pts.push([t, total], [t + (grams - total) / 7, grams]); // about 7 g of water a second
+            total = grams;
+          }
+          pts.push([b.end, total]);
+          return d3.line((p) => x(p[0]), (p) => y(p[1]))(pts);
+        };
+        c.brews.forEach((b, i) => i !== brew && svg.append("path").attr("class", "pour").attr("d", line(b)));
+        const b = c.brews[brew];
+        svg.append("path").attr("class", "pour on").attr("d", line(b));
+        $("recipe").textContent = `${b.dose} g coffee, ${b.pours.at(-1)[1]} g water at ${b.temp}°C, ${b.grind} grind, done at ${clock(b.end)}`;
+        $("remark").textContent = b.remark;
+      }
+
+      // ---- Altitude: one mountain per coffee, all rising from sea level ----
+      function buildHeights() {
+        const rows = COFFEES.map((c, i) => ({ c, i, low: [c.altitude].flat()[0], high: [c.altitude].flat().at(-1) })).filter((r) => r.high);
+        const left = 50, floor = 276, box = $("heights");
+        const width = Math.max(box.clientWidth, left + rows.length * 94);
+        const step = (width - left) / rows.length, half = Math.min(step * 0.95, 260);
+        const y = d3.scaleLinear([0, Math.max(2000, d3.max(rows, (r) => r.high))], [floor, 52]);
+        box.innerHTML = "";
+        const svg = d3.select(box).append("svg").attr("width", width).attr("height", floor + 12);
+        for (const m of y.ticks(4)) {
+          svg.append("line").attr("class", "grid").attr("x1", left).attr("x2", width).attr("y1", y(m)).attr("y2", y(m));
+          svg.append("text").attr("class", "axis").attr("x", left - 10).attr("y", y(m) + 5).attr("text-anchor", "end").text(m ? m.toLocaleString("en") : "0 m");
+        }
+        // The slopes are decoration, seeded by the name. Only the peak is data.
+        const slope = (r, x, top) => {
+          const rnd = d3.randomLcg((d3.sum([...r.c.name], (ch, k) => ch.charCodeAt(0) * (k + 3)) / 9973) % 1);
+          const side = (d) => [[1, 0], [0.72, 0.1 + rnd() * 0.07], [0.45, 0.3 + rnd() * 0.12], [0.2, 0.62 + rnd() * 0.12]].map(([out, up]) => [x + d * out * Math.min(half, d < 0 ? x - left : width - x), y(top * up)]);
+          const pts = [...side(-1), [x, y(top)], ...side(1).reverse()];
+          return d3.line().curve(d3.curveMonotoneX)(pts);
+        };
+        const hills = svg
+          .selectAll(".hill")
+          .data(rows)
+          .join("g")
+          .attr("class", "hill")
+          .attr("role", "button")
+          .attr("tabindex", 0)
+          .attr("aria-label", (r) => `${r.c.name}, ${meters(r.c)}`)
+          .on("click", (e, r) => choose(r.i))
+          .on("keydown", (e, r) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            choose(r.i);
+          });
+        hills.each(function (r, k) {
+          const g = d3.select(this), x = left + step * (k + 0.5);
+          g.append("path").attr("class", "rock").attr("d", slope(r, x, r.low) + "Z");
+          if (r.high > r.low) g.append("path").attr("class", "reach").attr("d", slope(r, x, r.high));
+          g.append("text").attr("x", x).attr("y", y(r.high) - 30).text(r.c.name);
+          g.append("text").attr("class", "meters").attr("x", x).attr("y", y(r.high) - 11).text(meters(r.c));
+        });
+        $("heights-note").textContent =
+          "Meters above sea level. Higher farms are cooler, so the fruit ripens more slowly, which often brings brighter flavors." +
+          (rows.some((r) => r.high > r.low) ? " A dotted peak means the coffee grew across a range of heights." : "");
+        drawHeights();
+      }
+      function drawHeights() {
+        d3.selectAll(".hill")
+          .classed("on", (r) => r.i === current)
+          .classed("dim", (r) => Boolean(faded(r.c)))
+          .attr("aria-pressed", (r) => r.i === current);
+        // On narrow screens, slide the picked mountain into view.
+        const box = $("heights"), label = box.querySelector(".hill.on text");
+        if (label) box.scrollTo({ left: label.getAttribute("x") - box.clientWidth / 2, behavior: still ? "auto" : "smooth" });
+      }
+      buildHeights();
+      let heightsWidth = $("heights").clientWidth;
+      new ResizeObserver(() => {
+        if ($("heights").clientWidth === heightsWidth) return;
+        heightsWidth = $("heights").clientWidth;
+        buildHeights();
+      }).observe($("heights"));
+
+      // A flag image in a list, or nothing if the country has none. The alt text is only for flags with no country name beside them.
+      function flag(country, alt = "") {
+        if (!FLAGS[country]) return [];
+        const img = new Image();
+        img.className = "flag";
+        img.alt = alt;
+        img.src = `https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${FLAGS[country]}.svg`;
+        return [img];
+      }
+
+      function drawCard(c) {
+        $("name").textContent = c.name;
+        const roaster = ROASTERS[c.roaster];
+        $("roasted-by").replaceChildren(...flag(roaster.country, roaster.country), roasterName(roaster));
+        $("facts").replaceChildren(
+          ...identity(c).flatMap(([label, value, link, country]) => {
+            const dt = document.createElement("dt");
+            const dd = document.createElement("dd");
+            dt.textContent = label;
+            const text = document.createElement(link ? "a" : "span");
+            text.append(...flag(country), value);
+            if (link) text.href = link;
+            dd.append(text);
+            return [dt, dd];
+          }),
+        );
+      }
+      // Fade the card out, change it while it's invisible, then fade it back in. The tour fades more slowly than a click.
+      let shown = null;
+      function showCard(c, animate) {
+        const card = $("card");
+        if (cardTimer && animate === null) return; // the running fade already ends on the right coffee
+        clearTimeout(cardTimer);
+        cardTimer = 0;
+        const swap = () => {
+          cardTimer = 0;
+          shown = COFFEES[current];
+          drawCard(shown);
+          drawFollow();
+          card.classList.remove("out");
+        };
+        if (still || !shown || shown === c || !animate) return swap();
+        const [out, back] = animate === true ? [300, 600] : [1000, 1600];
+        card.style.setProperty("--fade", out + "ms");
+        card.classList.add("out");
+        cardTimer = setTimeout(() => {
+          card.style.setProperty("--fade", back + "ms");
+          swap();
+        }, out);
+      }
+      // Keep room for the longest card, so the page doesn't jump from one coffee to the next.
+      function reserveCard() {
+        const card = $("card"), follow = $("follow"), hidden = follow.hidden;
+        card.style.minHeight = "";
+        follow.hidden = false;
+        const tallest = d3.max(COFFEES, (c) => (drawCard(c), card.offsetHeight));
+        follow.hidden = hidden;
+        drawCard(COFFEES[current]);
+        card.style.minHeight = tallest + "px";
+      }
+
+      function render(animate = true) {
+        const c = COFFEES[current];
+        showCard(c, animate);
+        $("taste-title").textContent = c.fromBag ? "What the bag says" : "What I tasted";
+        drawMap(animate);
+        drawBags();
+        drawNotes(c);
+        drawBrews(c);
+        drawHeights();
+      }
+
+      render();
+      reserveCard();
+      document.fonts.ready.then(reserveCard);
+      let cardWidth = innerWidth;
+      addEventListener("resize", () => {
+        if (innerWidth === cardWidth) return;
+        cardWidth = innerWidth;
+        reserveCard();
+      });
+      d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
+        .then((world) => startGlobe(topojson.feature(world, world.objects.countries)))
+        .catch((err) => {
+          console.error(err);
+          $("globe").innerHTML = '<p class="globe-error">The globe needs WebGL and a network connection. Pick a coffee below to keep reading.</p>';
+        });
+    </script>
+  </body>
+</html>
