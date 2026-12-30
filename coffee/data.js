@@ -13,15 +13,43 @@ const FAMILIES = {
 };
 // Each note is the color of the real thing, like the outer ring of a coffee taster's flavor wheel.
 const NOTE_COLORS = {
-  "Opal apple": "#f59a2e", Pear: "#cfd84a", Cherry: "#dc2440", Peach: "#ff8a55", "Green apple": "#b0dc3a", "Grilled peach": "#ff8f4a", // tree fruit
-  "Tropical fruit": "#ffb01f", "Pink guava": "#ff94a6", Lychee: "#fbd0da", // tropical
-  Walnut: "#d9c3a0", Cinnamon: "#99542c", Almond: "#eddcc8", "Roasted nuts": "#e2c7a4", // nut and spice
-  "Red grape": "#a94bb0", Strawberry: "#ff3b62", Berries: "#c9225c", // berry
-  Yuzu: "#f7e03a", Lemon: "#ffe72e", Orange: "#ff8a1f", // citrus
-  Panela: "#a8642c", Toffee: "#c98a2e", // sweet
-  "Dark chocolate": "#8a5646", Cacao: "#8f5643", "Milk chocolate": "#b4732e", // chocolate
-  Hibiscus: "#dc3a78", Jasmine: "#f8efcf", // floral
-  "Green tea": "#62a854", "Earl Grey": "#a99bc4", // tea
+  // tree fruit
+  "Opal apple": "#f59a2e",
+  Pear: "#cfd84a",
+  Cherry: "#dc2440",
+  Peach: "#ff8a55",
+  "Green apple": "#b0dc3a",
+  "Grilled peach": "#ff8f4a",
+  // tropical
+  "Tropical fruit": "#ffb01f",
+  "Pink guava": "#ff94a6",
+  Lychee: "#fbd0da",
+  // nut and spice
+  Walnut: "#d9c3a0",
+  Cinnamon: "#99542c",
+  Almond: "#eddcc8",
+  "Roasted nuts": "#e2c7a4",
+  // berry
+  "Red grape": "#a94bb0",
+  Strawberry: "#ff3b62",
+  Berries: "#c9225c",
+  // citrus
+  Yuzu: "#f7e03a",
+  Lemon: "#ffe72e",
+  Orange: "#ff8a1f",
+  // sweet
+  Panela: "#a8642c",
+  Toffee: "#c98a2e",
+  // chocolate
+  "Dark chocolate": "#8a5646",
+  Cacao: "#8f5643",
+  "Milk chocolate": "#b4732e",
+  // floral
+  Hibiscus: "#dc3a78",
+  Jasmine: "#f8efcf",
+  // tea
+  "Green tea": "#62a854",
+  "Earl Grey": "#a99bc4",
 };
 const noteColor = ([name, family]) => NOTE_COLORS[name] || FAMILIES[family];
 const ROASTERS = {
@@ -34,7 +62,16 @@ const ROASTERS = {
   saigon: { city: "Ho Chi Minh City", country: "Vietnam", name: "Every Half", at: [106.7, 10.8] },
 };
 // Country codes for the flags. Add a line here when a coffee or roaster comes from somewhere new.
-const FLAGS = { Guatemala: "gt", "East Timor": "tl", Ethiopia: "et", Vietnam: "vn", Colombia: "co", Brazil: "br", "United States": "us", Japan: "jp" };
+const FLAGS = {
+  Guatemala: "gt",
+  "East Timor": "tl",
+  Ethiopia: "et",
+  Vietnam: "vn",
+  Colombia: "co",
+  Brazil: "br",
+  "United States": "us",
+  Japan: "jp",
+};
 // note: [what I tasted, family, strength 1-5]; pours: [seconds, total grams in the cup]
 const COFFEES = [
   {
@@ -56,7 +93,12 @@ const COFFEES = [
     link: "https://onyxcoffeelab.com/products/guatemala-la-soledad-gesha",
     fromBag: true,
     suggested: "Onyx suggests 25 g coffee to 400 g water at 94°C, in an Origami or cone dripper.",
-    notes: [["Opal apple", "tree fruit", 3], ["Hibiscus", "floral", 3], ["Yuzu", "citrus", 3], ["Panela", "sweet", 3]],
+    notes: [
+      ["Opal apple", "tree fruit", 3],
+      ["Hibiscus", "floral", 3],
+      ["Yuzu", "citrus", 3],
+      ["Panela", "sweet", 3],
+    ],
     brews: [],
   },
   {
@@ -73,7 +115,12 @@ const COFFEES = [
     roast: "dark (5)",
     link: "https://coffee.liloinveve.com",
     fromBag: true,
-    notes: [["Dark chocolate", "chocolate", 3], ["Toffee", "sweet", 3], ["Walnut", "nut and spice", 3], ["Red grape", "berry", 3]],
+    notes: [
+      ["Dark chocolate", "chocolate", 3],
+      ["Toffee", "sweet", 3],
+      ["Walnut", "nut and spice", 3],
+      ["Red grape", "berry", 3],
+    ],
     brews: [],
   },
   {
@@ -90,7 +137,11 @@ const COFFEES = [
     variety: "Geisha",
     body: "smooth, tea-like",
     fromBag: true,
-    notes: [["Jasmine", "floral", 3], ["Green tea", "tea", 3], ["Pear", "tree fruit", 3]],
+    notes: [
+      ["Jasmine", "floral", 3],
+      ["Green tea", "tea", 3],
+      ["Pear", "tree fruit", 3],
+    ],
     brews: [],
   },
   {
@@ -109,7 +160,12 @@ const COFFEES = [
     body: "smooth, with lingering sweetness",
     link: "https://www.everyhalf.vn/en/crafted-in-vietnam/fine-robusta-cu-m-gar",
     fromBag: true,
-    notes: [["Tropical fruit", "tropical", 3], ["Strawberry", "berry", 3], ["Pink guava", "tropical", 3], ["Cinnamon", "nut and spice", 3]],
+    notes: [
+      ["Tropical fruit", "tropical", 3],
+      ["Strawberry", "berry", 3],
+      ["Pink guava", "tropical", 3],
+      ["Cinnamon", "nut and spice", 3],
+    ],
     brews: [],
   },
   {
@@ -126,7 +182,12 @@ const COFFEES = [
     body: "rich, clean, sweet",
     link: "https://oddlycorrect.com/shop/decaf-colombia-sugarcane-huila/",
     fromBag: true,
-    notes: [["Toffee", "sweet", 3], ["Cherry", "tree fruit", 3], ["Almond", "nut and spice", 3], ["Lemon", "citrus", 3]],
+    notes: [
+      ["Toffee", "sweet", 3],
+      ["Cherry", "tree fruit", 3],
+      ["Almond", "nut and spice", 3],
+      ["Lemon", "citrus", 3],
+    ],
     brews: [],
   },
   {
@@ -145,7 +206,11 @@ const COFFEES = [
     machine: "Stronghold S7",
     link: "https://dotccoffee.my.canva.site/",
     fromBag: true,
-    notes: [["Roasted nuts", "nut and spice", 3], ["Orange", "citrus", 3], ["Cacao", "chocolate", 3]],
+    notes: [
+      ["Roasted nuts", "nut and spice", 3],
+      ["Orange", "citrus", 3],
+      ["Cacao", "chocolate", 3],
+    ],
     brews: [],
   },
   {
@@ -167,7 +232,11 @@ const COFFEES = [
     link: "https://isotope.coffee/products/el-paraiso-lychee-peach-decaf-colombia",
     fromBag: true,
     suggested: "Isotope suggests 1 g coffee to 16 g water at 93–96°C, at least 14 days after roasting.",
-    notes: [["Lychee", "tropical", 3], ["Peach", "tree fruit", 3], ["Green apple", "tree fruit", 3]],
+    notes: [
+      ["Lychee", "tropical", 3],
+      ["Peach", "tree fruit", 3],
+      ["Green apple", "tree fruit", 3],
+    ],
     brews: [],
   },
   {
@@ -190,13 +259,23 @@ const COFFEES = [
     link: "https://onyxcoffeelab.com/products/framily",
     fromBag: true,
     suggested: "Onyx recommends it for filter and espresso.",
-    notes: [["Grilled peach", "tree fruit", 3], ["Earl Grey", "tea", 3], ["Milk chocolate", "chocolate", 3], ["Berries", "berry", 3]],
+    notes: [
+      ["Grilled peach", "tree fruit", 3],
+      ["Earl Grey", "tea", 3],
+      ["Milk chocolate", "chocolate", 3],
+      ["Berries", "berry", 3],
+    ],
     brews: [],
   },
 ];
 
 // ---- Helpers ----
-const meters = (c) => c.altitude && `${c.aboutAltitude ? "about " : ""}${[c.altitude].flat().map((m) => m.toLocaleString("en")).join("–")} m`;
+const meters = (c) =>
+  c.altitude &&
+  `${c.aboutAltitude ? "about " : ""}${[c.altitude]
+    .flat()
+    .map((m) => m.toLocaleString("en"))
+    .join("–")} m`;
 const roasterName = ({ name, city }) => (name ? `${name}, ${city}` : city);
 // The rows of a coffee's identity card: [label, text, link, country for a flag]. Anything a bag doesn't say is left out.
 const identity = (c) =>

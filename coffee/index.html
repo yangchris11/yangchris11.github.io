@@ -1,3 +1,11 @@
+---
+layout: null
+permalink: /coffee/
+title: coffee
+nav: true
+nav_order: 4
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -12,7 +20,7 @@
     <title>Coffee log</title>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Lora:wght@500;600&family=Be+Vietnam+Pro:wght@300;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Lora:wght@500;600&family=Be+Vietnam+Pro:wght@300;600&family=Roboto:wght@300;400;700&display=swap"
     />
     <style>
       :root {
@@ -34,7 +42,11 @@
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font: 400 1rem/1.65 "Zen Kaku Gothic New", "Be Vietnam Pro", system-ui, sans-serif;
+        font:
+          400 1rem/1.65 "Zen Kaku Gothic New",
+          "Be Vietnam Pro",
+          system-ui,
+          sans-serif;
       }
       button {
         font: inherit;
@@ -57,7 +69,12 @@
         margin: 0;
       }
       h3 {
-        font: 500 1.45rem/1.3 "Shippori Mincho B1", Lora, "Hiragino Mincho ProN", Georgia, serif;
+        font:
+          500 1.45rem/1.3 "Shippori Mincho B1",
+          Lora,
+          "Hiragino Mincho ProN",
+          Georgia,
+          serif;
         margin: 0;
       }
       p {
@@ -69,22 +86,79 @@
         padding: 0 20px;
       }
 
+      /* The same row as the rest of the site (_includes/header.liquid), in this page's colors. */
+      .site {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 8px 16px;
+        background: var(--bean);
+        border-bottom: 1px solid var(--land);
+        font:
+          300 1rem/24px Roboto,
+          sans-serif;
+      }
+      .site nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 930px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+      .site a {
+        display: block;
+        padding: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .site a:hover,
+      .site a[aria-current="page"] {
+        color: var(--cherry);
+      }
+      .site a[aria-current="page"] {
+        font-weight: 400;
+      }
+      .site ul {
+        display: flex;
+        list-style: none;
+        margin: 0 90px 0 0; /* where the other pages have search and the theme switch, so the links don't jump */
+        padding: 0;
+      }
+      #menu {
+        display: none;
+        padding: 8px;
+      }
+      #menu i {
+        display: block;
+        width: 22px;
+        height: 2px;
+        margin: 4px 0;
+        background: currentColor;
+      }
+      @media (max-width: 575px) {
+        #menu {
+          display: block;
+        }
+        .site ul {
+          display: none;
+          width: 100%;
+          margin: 0;
+          text-align: right;
+        }
+        #menu[aria-expanded="true"] + ul {
+          display: block;
+        }
+      }
+
       .map-band {
         background: var(--bean);
         padding: 20px 0 0;
       }
-      .top {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 4px 24px;
-      }
       h1 {
         font-size: 1.5rem;
-      }
-      .top {
-        align-items: center;
+        line-height: 40px;
       }
       #card {
         transition: opacity var(--fade, 0.6s) ease-in-out;
@@ -174,7 +248,9 @@
         border-radius: 4px;
         background: var(--sea);
         color: #fff;
-        font: 500 14px "Zen Kaku Gothic New", sans-serif;
+        font:
+          500 14px "Zen Kaku Gothic New",
+          sans-serif;
         white-space: nowrap;
       }
       .pin.below span {
@@ -246,7 +322,9 @@
         overflow: visible;
         filter: saturate(0.3);
         opacity: 0.6;
-        transition: filter 0.3s, opacity 0.3s;
+        transition:
+          filter 0.3s,
+          opacity 0.3s;
       }
       /* Only the coffee you are on, or pointing at, shows its full colors. */
       .bag:is(:hover, :focus-visible, [aria-pressed="true"]) svg {
@@ -546,11 +624,21 @@
     </style>
   </head>
   <body>
+    <header class="site">
+      <nav aria-label="Site">
+        <h1>Coffee log</h1>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="menu-links" aria-label="Menu"><i></i><i></i><i></i></button>
+        <ul id="menu-links">
+          {% assign home = site.pages | where: "permalink", "/" | first %}
+          <li><a href="{{ '/' | relative_url }}">{{ home.title }}</a></li>
+          {% assign links = site.pages | where: "nav", true | sort: "nav_order" %} {% for p in links %}
+          <li><a href="{{ p.url | relative_url }}" aria-current="{% if p.url == page.url %}page{% endif %}">{{ p.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </header>
     <div class="map-band">
       <div class="wrap">
-        <header class="top">
-          <h1>Coffee log</h1>
-        </header>
         <div class="hero">
           <div id="card">
             <h2 id="name"></h2>
@@ -604,6 +692,8 @@
     <script src="data.js"></script>
     <script src="art.js"></script>
     <script>
+      document.getElementById("menu").onclick = ({ currentTarget: b }) => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
+
       let current = 0;
       let brew = 0;
       let family = null;
@@ -633,7 +723,14 @@
       let globe = null;
       const pins = [
         ...COFFEES.map((c, i) => ({ kind: "origin", i, lng: c.at[0], lat: c.at[1], text: c.country, title: `${c.name}, ${c.country}` })),
-        ...Object.entries(ROASTERS).map(([id, r]) => ({ kind: "roaster", id, lng: r.at[0], lat: r.at[1], text: r.city, title: `Roasted in ${r.city}` })),
+        ...Object.entries(ROASTERS).map(([id, r]) => ({
+          kind: "roaster",
+          id,
+          lng: r.at[0],
+          lat: r.at[1],
+          text: r.city,
+          title: `Roasted in ${r.city}`,
+        })),
       ];
       // far (the distance, in radians) keeps the dashes the same size and speed on every route.
       const routes = COFFEES.map((c, i) => ({ i, from: c.at, to: ROASTERS[c.roaster].at, far: d3.geoDistance(c.at, ROASTERS[c.roaster].at) }));
@@ -701,7 +798,13 @@
         canvas.width = 4096;
         canvas.height = 2048;
         const ctx = canvas.getContext("2d");
-        const path = d3.geoPath(d3.geoEquirectangular().translate([2048, 1024]).scale(4096 / (2 * Math.PI)), ctx);
+        const path = d3.geoPath(
+          d3
+            .geoEquirectangular()
+            .translate([2048, 1024])
+            .scale(4096 / (2 * Math.PI)),
+          ctx
+        );
         const y = (lat) => 1024 - (lat / 180) * 2048;
         ctx.fillStyle = T.sea;
         ctx.fillRect(0, 0, 4096, 2048);
@@ -835,11 +938,16 @@
           .data(COFFEES)
           .join((enter) => {
             const b = enter.append("button").attr("class", "bag").attr("type", "button");
-            b.append("svg").attr("viewBox", "0 0 300 300").attr("aria-hidden", "true").html((c) => drawPrint(c, null, 0, 9, 8));
+            b.append("svg")
+              .attr("viewBox", "0 0 300 300")
+              .attr("aria-hidden", "true")
+              .html((c) => drawPrint(c, null, 0, 9, 8));
             b.append("b").text((c) => c.name);
             b.append("span").text((c) => c.country);
             // Just "Onyx", not "Onyx Coffee Lab": the card above has the full name.
-            b.append("span").attr("class", "by").text((c) => ROASTERS[c.roaster].name.replace(/ coffee.*/i, ""));
+            b.append("span")
+              .attr("class", "by")
+              .text((c) => ROASTERS[c.roaster].name.replace(/ coffee.*/i, ""));
             return b;
           })
           .classed("dim", faded)
@@ -888,8 +996,8 @@
               c += .10 * smoothstep(.42,.2,vein);
               c *= mix(1., .6, smoothstep(.8, 1., r));
               gl_FragColor = vec4(c, 1.);
-            }`,
-          ),
+            }`
+          )
         );
         gl.linkProgram(prog);
         gl.useProgram(prog);
@@ -1007,7 +1115,9 @@
         }
         const hits = COFFEES.filter((k) => has(k, family));
         const name = family[0].toUpperCase() + family.slice(1);
-        answer.append(`${name} flavors turn up in ${hits.length} of ${COFFEES.length} coffees, from ${list([...new Set(hits.map((k) => k.country))])}. `);
+        answer.append(
+          `${name} flavors turn up in ${hits.length} of ${COFFEES.length} coffees, from ${list([...new Set(hits.map((k) => k.country))])}. `
+        );
         const clear = document.createElement("button");
         clear.type = "button";
         clear.className = "link";
@@ -1040,7 +1150,13 @@
         const svg = d3.select("#chart").html("");
         for (const g of [0, 100, 200, 300]) {
           svg.append("line").attr("class", "grid").attr("x1", 44).attr("x2", 470).attr("y1", y(g)).attr("y2", y(g));
-          svg.append("text").attr("class", "axis").attr("x", 36).attr("y", y(g) + 5).attr("text-anchor", "end").text(g ? g : "0 g");
+          svg
+            .append("text")
+            .attr("class", "axis")
+            .attr("x", 36)
+            .attr("y", y(g) + 5)
+            .attr("text-anchor", "end")
+            .text(g ? g : "0 g");
         }
         for (const s of [0, 60, 120, 180, 240])
           svg.append("text").attr("class", "axis").attr("x", x(s)).attr("y", 210).attr("text-anchor", "middle").text(clock(s));
@@ -1052,7 +1168,10 @@
             total = grams;
           }
           pts.push([b.end, total]);
-          return d3.line((p) => x(p[0]), (p) => y(p[1]))(pts);
+          return d3.line(
+            (p) => x(p[0]),
+            (p) => y(p[1])
+          )(pts);
         };
         c.brews.forEach((b, i) => i !== brew && svg.append("path").attr("class", "pour").attr("d", line(b)));
         const b = c.brews[brew];
@@ -1064,20 +1183,48 @@
       // ---- Altitude: one mountain per coffee, all rising from sea level ----
       function buildHeights() {
         const rows = COFFEES.map((c, i) => ({ c, i, low: [c.altitude].flat()[0], high: [c.altitude].flat().at(-1) })).filter((r) => r.high);
-        const left = 50, floor = 276, box = $("heights");
+        const left = 50,
+          floor = 276,
+          box = $("heights");
         const width = Math.max(box.clientWidth, left + rows.length * 94);
-        const step = (width - left) / rows.length, half = Math.min(step * 0.95, 260);
-        const y = d3.scaleLinear([0, Math.max(2000, d3.max(rows, (r) => r.high))], [floor, 52]);
+        const step = (width - left) / rows.length,
+          half = Math.min(step * 0.95, 260);
+        const y = d3.scaleLinear(
+          [
+            0,
+            Math.max(
+              2000,
+              d3.max(rows, (r) => r.high)
+            ),
+          ],
+          [floor, 52]
+        );
         box.innerHTML = "";
-        const svg = d3.select(box).append("svg").attr("width", width).attr("height", floor + 12);
+        const svg = d3
+          .select(box)
+          .append("svg")
+          .attr("width", width)
+          .attr("height", floor + 12);
         for (const m of y.ticks(4)) {
           svg.append("line").attr("class", "grid").attr("x1", left).attr("x2", width).attr("y1", y(m)).attr("y2", y(m));
-          svg.append("text").attr("class", "axis").attr("x", left - 10).attr("y", y(m) + 5).attr("text-anchor", "end").text(m ? m.toLocaleString("en") : "0 m");
+          svg
+            .append("text")
+            .attr("class", "axis")
+            .attr("x", left - 10)
+            .attr("y", y(m) + 5)
+            .attr("text-anchor", "end")
+            .text(m ? m.toLocaleString("en") : "0 m");
         }
         // The slopes are decoration, seeded by the name. Only the peak is data.
         const slope = (r, x, top) => {
           const rnd = d3.randomLcg((d3.sum([...r.c.name], (ch, k) => ch.charCodeAt(0) * (k + 3)) / 9973) % 1);
-          const side = (d) => [[1, 0], [0.72, 0.1 + rnd() * 0.07], [0.45, 0.3 + rnd() * 0.12], [0.2, 0.62 + rnd() * 0.12]].map(([out, up]) => [x + d * out * Math.min(half, d < 0 ? x - left : width - x), y(top * up)]);
+          const side = (d) =>
+            [
+              [1, 0],
+              [0.72, 0.1 + rnd() * 0.07],
+              [0.45, 0.3 + rnd() * 0.12],
+              [0.2, 0.62 + rnd() * 0.12],
+            ].map(([out, up]) => [x + d * out * Math.min(half, d < 0 ? x - left : width - x), y(top * up)]);
           const pts = [...side(-1), [x, y(top)], ...side(1).reverse()];
           return d3.line().curve(d3.curveMonotoneX)(pts);
         };
@@ -1096,11 +1243,24 @@
             choose(r.i);
           });
         hills.each(function (r, k) {
-          const g = d3.select(this), x = left + step * (k + 0.5);
-          g.append("path").attr("class", "rock").attr("d", slope(r, x, r.low) + "Z");
-          if (r.high > r.low) g.append("path").attr("class", "reach").attr("d", slope(r, x, r.high));
-          g.append("text").attr("x", x).attr("y", y(r.high) - 30).text(r.c.name);
-          g.append("text").attr("class", "meters").attr("x", x).attr("y", y(r.high) - 11).text(meters(r.c));
+          const g = d3.select(this),
+            x = left + step * (k + 0.5);
+          g.append("path")
+            .attr("class", "rock")
+            .attr("d", slope(r, x, r.low) + "Z");
+          if (r.high > r.low)
+            g.append("path")
+              .attr("class", "reach")
+              .attr("d", slope(r, x, r.high));
+          g.append("text")
+            .attr("x", x)
+            .attr("y", y(r.high) - 30)
+            .text(r.c.name);
+          g.append("text")
+            .attr("class", "meters")
+            .attr("x", x)
+            .attr("y", y(r.high) - 11)
+            .text(meters(r.c));
         });
         $("heights-note").textContent =
           "Meters above sea level. Higher farms are cooler, so the fruit ripens more slowly, which often brings brighter flavors." +
@@ -1113,7 +1273,8 @@
           .classed("dim", (r) => Boolean(faded(r.c)))
           .attr("aria-pressed", (r) => r.i === current);
         // On narrow screens, slide the picked mountain into view.
-        const box = $("heights"), label = box.querySelector(".hill.on text");
+        const box = $("heights"),
+          label = box.querySelector(".hill.on text");
         if (label) box.scrollTo({ left: label.getAttribute("x") - box.clientWidth / 2, behavior: still ? "auto" : "smooth" });
       }
       buildHeights();
@@ -1148,7 +1309,7 @@
             if (link) text.href = link;
             dd.append(text);
             return [dt, dd];
-          }),
+          })
         );
       }
       // Fade the card out, change it while it's invisible, then fade it back in. The tour fades more slowly than a click.
@@ -1176,7 +1337,9 @@
       }
       // Keep room for the longest card, so the page doesn't jump from one coffee to the next.
       function reserveCard() {
-        const card = $("card"), follow = $("follow"), hidden = follow.hidden;
+        const card = $("card"),
+          follow = $("follow"),
+          hidden = follow.hidden;
         card.style.minHeight = "";
         follow.hidden = false;
         const tallest = d3.max(COFFEES, (c) => (drawCard(c), card.offsetHeight));
