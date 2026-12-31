@@ -20,15 +20,18 @@ const NOTE_COLORS = {
   Peach: "#ff8a55",
   "Green apple": "#b0dc3a",
   "Grilled peach": "#ff8f4a",
+  "Dried fig": "#9c5676",
   // tropical
   "Tropical fruit": "#ffb01f",
   "Pink guava": "#ff94a6",
   Lychee: "#fbd0da",
+  "Golden kiwi": "#d8e04a",
   // nut and spice
   Walnut: "#d9c3a0",
   Cinnamon: "#99542c",
   Almond: "#eddcc8",
   "Roasted nuts": "#e2c7a4",
+  Hazelnut: "#cdb096",
   // berry
   "Red grape": "#a94bb0",
   Strawberry: "#ff3b62",
@@ -40,6 +43,7 @@ const NOTE_COLORS = {
   // sweet
   Panela: "#a8642c",
   Toffee: "#c98a2e",
+  Caramel: "#c47a1c",
   // chocolate
   "Dark chocolate": "#8a5646",
   Cacao: "#8f5643",
@@ -60,6 +64,7 @@ const ROASTERS = {
   kobe: { city: "Kobe", country: "Japan", name: "dot.c coffee", at: [135.2, 34.7] },
   coppell: { city: "Coppell, Texas", country: "United States", name: "Isotope Coffee", at: [-97, 33] }, // city from beanbook.app; not on their own site
   saigon: { city: "Ho Chi Minh City", country: "Vietnam", name: "Every Half", at: [106.7, 10.8] },
+  taipei: { city: "Taipei", country: "Taiwan", name: "Moonshine Coffee Roasters", at: [121.55, 25.03] },
 };
 // Country codes for the flags. Add a line here when a coffee or roaster comes from somewhere new.
 const FLAGS = {
@@ -71,6 +76,7 @@ const FLAGS = {
   Brazil: "br",
   "United States": "us",
   Japan: "jp",
+  Taiwan: "tw",
 };
 // note: [what I tasted, family, strength 1-5]; pours: [seconds, total grams in the cup]
 const COFFEES = [
@@ -264,6 +270,35 @@ const COFFEES = [
       ["Earl Grey", "tea", 3],
       ["Milk chocolate", "chocolate", 3],
       ["Berries", "berry", 3],
+    ],
+    brews: [],
+  },
+  {
+    // A real bag. Details from moonshinecoffeeroasters.com (the roasting machine is from its About page); the town comes from other roasters' pages, and the map pin is that town.
+    // The listing scores it: sweetness 5, body 5, acidity 2 (out of 5).
+    // Flavors are the ones the roaster lists, all set to 3 until they're tasted and scored.
+    name: "La Serranía",
+    lot: "Sugarcane Decaf",
+    country: "Colombia",
+    region: "Huila",
+    at: [-76.05, 1.85],
+    roaster: "taipei",
+    growers: "La Serranía co-op, near Pitalito",
+    process: "decaffeinated with a sugarcane solvent (EA)",
+    altitude: 1750,
+    variety: "Caturra and Colombia",
+    roast: "medium",
+    body: "full and very sweet, with soft acidity and a long caramel finish",
+    machine: "Loring 7 kg",
+    link: "https://moonshinecoffeeroasters.com/products/%E5%93%A5%E5%80%AB%E6%AF%94%E4%BA%9E-%E8%94%97%E7%B3%96%E8%99%95%E7%90%86%E6%B3%95-%E4%BD%8E%E5%92%96%E5%95%A1%E5%9B%A0%E5%92%96%E5%95%A1-colombia-sugarcane-decaf",
+    fromBag: true,
+    suggested:
+      "Moonshine suggests 14 g coffee to 210 g water in a TRIO dripper: pour to 30, 65 and 130 g at 95°C, then steep up to 210 g at 75°C. Done at 2:45.",
+    notes: [
+      ["Caramel", "sweet", 3],
+      ["Golden kiwi", "tropical", 3],
+      ["Dried fig", "tree fruit", 3],
+      ["Hazelnut", "nut and spice", 3],
     ],
     brews: [],
   },
