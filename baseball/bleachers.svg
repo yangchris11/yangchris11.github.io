@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="66 8 380 450" role="img" aria-labelledby="title desc">
+  <title id="title">Bleachers mark</title>
+  <desc id="desc">A navy map pin with a baseball and white road path.</desc>
+
+  <path d="M256 24C154.4 24 82 99.2 82 196.2c0 112.8 112.1 208.3 149.2 236.9 14.8 11.4 34.8 11.4 49.6 0C317.9 404.5 430 309 430 196.2 430 99.2 357.6 24 256 24Z" fill="#06284D" stroke="#F6F5EC" stroke-width="28" paint-order="stroke"/>
+  <circle cx="256" cy="188" r="124" fill="#FFFDF7"/>
+
+  <path d="M199 73C165 117 163 258 201 306L209 302C173 257 175 121 207 76Z" fill="#C83334"/>
+  <path d="M313 73C347 117 349 258 311 306L303 302C339 257 337 121 305 76Z" fill="#C83334"/>
+  <path d="M195 93L193 97L175 84L177 80Z" fill="#C83334"/>
+  <path d="M191 116L189 120L169 111L171 107Z" fill="#C83334"/>
+  <path d="M188 140L186 144L165 139L167 135Z" fill="#C83334"/>
+  <path d="M186 165H164V169H186Z" fill="#C83334"/>
+  <path d="M186 191L188 195L167 200L165 196Z" fill="#C83334"/>
+  <path d="M190 217L192 221L172 230L170 226Z" fill="#C83334"/>
+  <path d="M197 242L199 246L181 259L179 255Z" fill="#C83334"/>
+  <path d="M205 267L209 271L193 287L189 283Z" fill="#C83334"/>
+  <path d="M317 93L319 97L337 84L335 80Z" fill="#C83334"/>
+  <path d="M321 116L323 120L343 111L341 107Z" fill="#C83334"/>
+  <path d="M324 140L326 144L347 139L345 135Z" fill="#C83334"/>
+  <path d="M326 165H348V169H326Z" fill="#C83334"/>
+  <path d="M326 191L324 195L345 200L347 196Z" fill="#C83334"/>
+  <path d="M322 217L320 221L340 230L342 226Z" fill="#C83334"/>
+  <path d="M315 242L313 246L331 259L333 255Z" fill="#C83334"/>
+  <path d="M307 267L303 271L319 287L323 283Z" fill="#C83334"/>
+
+  <path d="M207 429C214 365 239 319 282 286C310 264 333 244 352 216L374 235C352 268 328 291 302 312C272 337 252 374 245 435Z" fill="#FFFDF7"/>
+  <path d="M222 429C229 371 251 333 291 303C315 284 333 266 350 239L361 249C342 279 322 299 299 318C274 339 258 375 253 433Z" fill="#06284D"/>
+  <path d="M236 404L243 406L247 385L240 383Z" fill="#FFFDF7"/>
+  <path d="M254 356L260 360L271 342L265 338Z" fill="#FFFDF7"/>
+  <path d="M288 314L292 320L307 308L303 302Z" fill="#FFFDF7"/>
+  <path d="M325 278L330 283L343 266L337 262Z" fill="#FFFDF7"/>
+</svg>

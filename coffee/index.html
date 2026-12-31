@@ -2,8 +2,7 @@
 layout: null
 permalink: /coffee/
 title: coffee
-nav: true
-nav_order: 4
+nav: false # listed in _pages/logs.md
 ---
 
 <!doctype html>
@@ -86,7 +85,7 @@ nav_order: 4
         padding: 0 20px;
       }
 
-      /* The same row as the rest of the site (see _includes/coffee_header.liquid), in this page's colors. */
+      /* The same row as the rest of the site (see _includes/log_header.liquid), in this page's colors. */
       .site {
         position: sticky;
         top: 0;
@@ -126,6 +125,49 @@ nav_order: 4
         margin: 0 90px 0 0; /* where the other pages have search and the theme switch, so the links don't jump */
         padding: 0;
       }
+      /* A dropdown of links */
+      .group {
+        position: relative;
+      }
+      .group button {
+        padding: 8px;
+        color: inherit;
+        font: inherit;
+      }
+      .group button::after {
+        content: "";
+        display: inline-block;
+        margin-left: 6px;
+        vertical-align: 3px;
+        border: 4px solid transparent;
+        border-top-color: currentColor;
+        border-bottom: 0;
+      }
+      .group button:hover,
+      .group.here button {
+        color: var(--cherry);
+      }
+      .group.here button {
+        font-weight: 400;
+      }
+      .group span {
+        display: none;
+        padding: 8px;
+      }
+      .site .group ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin: 0;
+        padding: 4px 8px;
+        background: var(--bean);
+        border: 1px solid var(--land);
+        border-radius: 4px;
+      }
+      .group button[aria-expanded="true"] ~ ul {
+        display: block;
+      }
       #menu {
         display: none;
         padding: 8px;
@@ -149,6 +191,19 @@ nav_order: 4
         }
         #menu[aria-expanded="true"] + ul {
           display: block;
+        }
+        /* The menu is a list here, so a dropdown's links are always open under its name. */
+        .group button {
+          display: none;
+        }
+        .group span {
+          display: block;
+        }
+        .site .group ul {
+          display: block;
+          position: static;
+          padding: 0 16px 0 0;
+          border: 0;
         }
       }
 
@@ -625,7 +680,7 @@ nav_order: 4
     </style>
   </head>
   <body>
-    {% include coffee_header.liquid %}
+    {% include log_header.liquid title="Coffee log" %}
     <div class="map-band">
       <div class="wrap">
         <div class="hero">
